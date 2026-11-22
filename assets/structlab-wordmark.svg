@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="600 430 520 260">
+  <text x="630" y="520" font-family="DejaVu Sans" font-weight="bold" fill="#F2F6FB" font-size="74"><tspan fill="#5AA9FF" font-size="86">S</tspan>TRUCT</text>
+  <text x="630" y="612" font-family="DejaVu Sans" font-weight="bold" fill="#F2F6FB" font-size="74"><tspan fill="#FF6B00" font-size="86">L</tspan>AB</text>
+  <rect x="632" y="642" width="76" height="8" rx="4" fill="#FF6B00"/>
+  <text x="726" y="658" fill="#FF6B00" font-family="DejaVu Sans" font-size="30" letter-spacing="2">Structural Analysis</text>
+</svg>
