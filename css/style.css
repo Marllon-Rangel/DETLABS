@@ -1185,3 +1185,265 @@ h1 {
     gap: 2px;
   }
 }
+
+/* ==========================================================================
+   Página inicial enxuta — blocos de texto, muito espaço em branco
+   ========================================================================== */
+
+.intro {
+  position: relative;
+  padding: clamp(56px, 8vw, 96px) 0 0;
+  overflow: hidden;
+}
+
+.intro::before {
+  content: "";
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  width: 900px;
+  height: 520px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(90, 169, 255, 0.1), transparent 68%);
+  pointer-events: none;
+}
+
+.intro-head {
+  max-width: 46rem;
+}
+
+.intro h1 {
+  margin: 0 0 22px;
+  font-size: clamp(2.15rem, 4.4vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+.intro .lead {
+  max-width: 58ch;
+  font-size: 1.1rem;
+}
+
+.intro-actions {
+  margin-top: 32px;
+}
+
+.intro-shot {
+  margin: clamp(52px, 8vw, 84px) 0 0;
+}
+
+.intro-shot figcaption {
+  margin-top: 14px;
+  color: var(--muted-2);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.section-lite {
+  padding: clamp(68px, 9vw, 112px) 0;
+}
+
+.flow {
+  max-width: 62rem;
+}
+
+.flow h2 {
+  max-width: 24ch;
+  margin: 0 0 18px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.flow .section-sub {
+  max-width: 66ch;
+  margin: 0;
+}
+
+.bare-list {
+  padding: 0;
+  margin: 44px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.bare-list li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bare-list h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.bare-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.quiet-note {
+  max-width: 66ch;
+  margin: 28px 0 0;
+  color: var(--muted-2);
+  font-size: 0.88rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 6vw, 80px);
+  margin-top: 48px;
+}
+
+.split h3 {
+  margin: 0 0 16px;
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tick-list {
+  display: grid;
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tick-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.tick-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.75;
+}
+
+.tick-list.is-muted li {
+  color: var(--muted);
+}
+
+.tick-list.is-muted li::before {
+  background: var(--muted-2);
+  opacity: 0.6;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px clamp(36px, 6vw, 88px);
+  margin-top: 36px;
+}
+
+.about p {
+  max-width: 58ch;
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.about strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.facts {
+  margin: 0;
+  padding: 4px 0 0 clamp(20px, 3vw, 34px);
+  border-left: 1px solid var(--border);
+}
+
+.facts dt {
+  margin-bottom: 5px;
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0 0 22px;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.facts dd:last-child {
+  margin-bottom: 0;
+}
+
+.facts a {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+.facts a:hover {
+  text-decoration: underline;
+}
+
+.closing {
+  padding-bottom: clamp(64px, 9vw, 104px);
+}
+
+.closing-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding-top: clamp(32px, 5vw, 48px);
+  border-top: 1px solid var(--border);
+}
+
+.closing h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.03em;
+}
+
+.closing p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 760px) {
+  .bare-list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StructLab — Modelagem 3D e cálculo estrutural</title>
-  <meta name="description" content="StructLab une modelagem 3D em wireframe, cálculo de perfis metálicos e vigas de concreto, e um núcleo de cálculo em Rust separado da interface.">
+  <meta name="description" content="StructLab reúne modelagem 3D, carregamento e cálculo de perfis metálicos e vigas de concreto no mesmo documento. Projeto pessoal de Marllon Rangel.">
   <meta name="theme-color" content="#070a0e">
   <link rel="canonical" href="https://structlab.tail303388.ts.net/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -15,14 +15,14 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="StructLab">
   <meta property="og:title" content="StructLab — Modelagem 3D e cálculo estrutural">
-  <meta property="og:description" content="Modelagem wireframe, cálculo de perfis e vigas de concreto, com núcleo em Rust e interface Qt/QML.">
+  <meta property="og:description" content="Modelagem, carregamento e cálculo estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
   <meta property="og:url" content="https://structlab.tail303388.ts.net/">
   <meta property="og:image" content="https://structlab.tail303388.ts.net/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StructLab — Modelagem 3D e cálculo estrutural">
-  <meta name="twitter:description" content="Modelagem wireframe, cálculo de perfis e vigas de concreto, com núcleo em Rust e interface Qt/QML.">
+  <meta name="twitter:description" content="Modelagem, carregamento e cálculo estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
   <meta name="twitter:image" content="https://structlab.tail303388.ts.net/assets/og-image.png">
 
   <script type="application/ld+json">
@@ -53,45 +53,41 @@
       </button>
 
       <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
-        <a href="#visao">Visão geral</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#capturas">Capturas</a>
-        <a href="#arquitetura">Arquitetura</a>
+        <a href="#projeto">Projeto</a>
         <a href="#estado">Estado</a>
+        <a href="#sobre">Sobre</a>
         <a class="nav-cta" href="download.html">Download</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
+    <section class="intro">
+      <div class="container">
+        <div class="intro-head">
           <p class="eyebrow"><span class="dot"></span> v0.2.1 · projeto pessoal</p>
-          <h1>Modelagem 3D e cálculo estrutural <span class="text-accent">em um só lugar.</span></h1>
+          <h1>Modelagem e cálculo estrutural em um só programa.</h1>
           <p class="lead">
-            StructLab reúne um modelador wireframe, cálculo de perfis metálicos
-            e vigas de concreto, e um núcleo de cálculo em Rust separado da
+            O StructLab reúne modelagem 3D, carregamento e dimensionamento no
+            mesmo documento. O cálculo vive em um núcleo em Rust, separado da
             interface.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#recursos">Explorar recursos</a>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="#projeto">Conhecer o projeto</a>
             <a class="btn btn-ghost" href="download.html">
-              Downloads <span class="badge">em breve</span>
+              Download <span class="badge">em breve</span>
             </a>
           </div>
 
-          <ul class="hero-badges" aria-label="Tecnologias e características">
+          <ul class="hero-badges" aria-label="Tecnologias e normas">
             <li>Rust</li>
             <li>Qt 6 / QML</li>
-            <li>Linux</li>
             <li>NBR 6118</li>
           </ul>
         </div>
 
-        <figure class="hero-shot">
-          <div class="hero-glow" aria-hidden="true"></div>
+        <figure class="intro-shot">
           <div class="shot-frame">
             <div class="shot-bar" aria-hidden="true">
               <span class="shot-dot"></span>
@@ -100,271 +96,135 @@
             </div>
             <img src="assets/screenshots/modelagem.webp" alt="Tela de modelagem 3D do StructLab com um pórtico, apoios e cargas" width="1440" height="900">
           </div>
-          <figcaption>Modelagem wireframe com apoios, cargas e plano de trabalho.</figcaption>
+          <figcaption>Modelagem 3D — viewport wireframe com apoios, cargas e plano de trabalho.</figcaption>
         </figure>
       </div>
-
-      <div class="container">
-        <div class="stats reveal" aria-label="Números do projeto">
-          <div class="stat"><strong>3</strong><span>abas integradas</span></div>
-          <div class="stat"><strong>6</strong><span>graus de liberdade por apoio</span></div>
-          <div class="stat"><strong>2</strong><span>tipos de viga de concreto</span></div>
-          <div class="stat"><strong>1</strong><span>documento para modelo e cálculo</span></div>
-        </div>
-      </div>
     </section>
 
-    <section class="section" id="visao">
+    <section class="section-lite" id="projeto">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Visão geral</p>
-            <h2>Do desenho ao resultado, sem trocar de ferramenta.</h2>
-            <p class="section-sub">
-              A mesma aplicação concentra a geometria, as cargas e o
-              dimensionamento. A interface não calcula: ela coleta dados,
-              converte unidades e apresenta resultados.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <article class="card reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
-            </div>
-            <h3>Modelagem 3D</h3>
-            <p>Nós, barras, apoios e cargas em um viewport wireframe com projeção manual e navegação por órbita.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon card-icon-green" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16M6 16V9m4 7V5m4 11v-4m4 4V7"/><path d="M3 19h18"/></svg>
-            </div>
-            <h3>Cálculo integrado</h3>
-            <p>Perfil U, U soldado e vigas de concreto com armadura simples ou dupla, com validação e unidades coerentes.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-icon card-icon-purple" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 7v5c0 4.4 3.4 7.7 8 9 4.6-1.3 8-4.6 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3>Núcleo auditável</h3>
-            <p>Fórmulas e coeficientes ficam isolados em Rust. A interface apenas coleta, valida e apresenta.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="recursos">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Recursos</p>
-            <h2>Uma base para modelar, calcular e documentar.</h2>
-            <p class="section-sub">
-              Recursos pensados para estudo, portfólio e evolução gradual do
-              solver estrutural.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid-4">
-          <article class="card feature reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v18M16 3v18"/></svg>
-            </div>
-            <h3>Planos XY, XZ e YZ</h3>
-            <p>Desenhe em planos globais, com grade, snap e encaixe em nós existentes.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon card-icon-green" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/><path d="M3 12h18"/></svg>
-            </div>
-            <h3>Apoios com 6 GL</h3>
-            <p>Restrições independentes de translação e rotação, com presets de apoio fixo, rotulado e rolete.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon card-icon-orange" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
-            </div>
-            <h3>Cargas de força e momento</h3>
-            <p>Forças concentradas e momentos com símbolos distintos, lista de cargas e edição no inspetor.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon card-icon-purple" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-            </div>
-            <h3>Documento único</h3>
-            <p>Modelo, geometria, cargas e blocos de cálculo por membro em um único arquivo versionado.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5h16v14H4Z"/><path d="M8 9h8M8 13h5"/></svg>
-            </div>
-            <h3>Perfis metálicos</h3>
-            <p>Cálculo do perfil U com catálogo interno e propriedades personalizadas por barra.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon card-icon-green" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4z"/><path d="M8 6v12M16 6v12"/><path d="M4 12h16"/></svg>
-            </div>
-            <h3>Vigas de concreto</h3>
-            <p>Armadura simples e dupla, com altura útil, linha neutra, forças, deformações e armaduras.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon card-icon-orange" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/></svg>
-            </div>
-            <h3>Unidades na fronteira</h3>
-            <p>MPa, mm, N·m, kN, cm² e ‰ na tela; SI no núcleo de cálculo.</p>
-          </article>
-
-          <article class="card feature reveal">
-            <div class="card-icon card-icon-purple" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></svg>
-            </div>
-            <h3>Separação em camadas</h3>
-            <p>QML para a interface, backend Rust para a ponte, elementos para validação e lib para as fórmulas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="capturas">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Capturas</p>
-            <h2>Uma interface técnica, sem excesso.</h2>
-            <p class="section-sub">Clique em uma imagem para ampliar.</p>
-          </div>
-        </div>
-
-        <div class="shots-grid">
-          <a class="shot-card reveal" href="assets/screenshots/modelagem.webp" data-lightbox>
-            <img src="assets/screenshots/modelagem.webp" alt="Modelagem 3D com pórtico, apoios e cargas" width="1440" height="900">
-            <span class="shot-caption"><span>Modelagem 3D</span><span>Wireframe + inspetor</span></span>
-          </a>
-          <a class="shot-card reveal" href="assets/screenshots/carregamento.webp" data-lightbox>
-            <img src="assets/screenshots/carregamento.webp" alt="Aba de carregamento com forças e momentos" width="1440" height="900">
-            <span class="shot-caption"><span>Carregamento</span><span>Forças e momentos</span></span>
-          </a>
-          <a class="shot-card reveal" href="assets/screenshots/calculo.webp" data-lightbox>
-            <img src="assets/screenshots/calculo.webp" alt="Aba de cálculo com resultados de uma viga de concreto" width="1440" height="900">
-            <span class="shot-caption"><span>Cálculo</span><span>Viga de concreto</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="arquitetura">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Arquitetura</p>
-            <h2>Engenharia separada da interface.</h2>
-            <p class="section-sub">
-              A regra é simples: fórmula nova ou alterada só no núcleo. A
-              interface não conhece coeficientes nem equações.
-            </p>
-          </div>
-        </div>
-
-        <div class="arch-grid">
-          <article class="arch-card reveal">
-            <span class="arch-index">01</span>
-            <h3>Interface QML</h3>
-            <p>Viewport, formulários, inspetor e resultados. Só desenho, texto e sinais.</p>
-          </article>
-          <article class="arch-card reveal">
-            <span class="arch-index">02</span>
-            <h3>Backend Rust</h3>
-            <p>Ponte entre QML e cálculo: comandos JSON, documento, catálogo e materiais.</p>
-          </article>
-          <article class="arch-card reveal">
-            <span class="arch-index">03</span>
-            <h3>Elementos</h3>
-            <p>Registro de tipos, validação e conversão de unidades de tela para SI.</p>
-          </article>
-          <article class="arch-card reveal">
-            <span class="arch-index">04</span>
-            <h3>Núcleo</h3>
-            <p>Structs e fórmulas em Rust puro, sem Qt, sem JSON e sem interface.</p>
-          </article>
-        </div>
-
-        <p class="arch-note reveal">
-          <span class="arch-note-dot"></span>
-          A interface coleta e apresenta. A <code>lib</code> calcula. O caminho entre as duas é explícito e testável.
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="estado">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Estado do projeto</p>
-            <h2>Em desenvolvimento, com escopo claro.</h2>
-            <p class="section-sub">
-              O StructLab é um projeto pessoal em evolução. A base de
-              modelagem e cálculo já funciona; o solver 3D é o próximo marco.
-            </p>
-          </div>
-        </div>
-
-        <div class="status-grid">
-          <article class="status-card status-done reveal">
-            <h3>Funcional</h3>
-            <ul>
-              <li>Modelagem 3D com nós, barras, apoios e cargas</li>
-              <li>Planos XY, XZ e YZ com snap</li>
-              <li>Cálculo de perfil U e U soldado</li>
-              <li>Vigas de concreto com armadura simples e dupla</li>
-              <li>Documento único com bloco de cálculo por membro</li>
-            </ul>
-          </article>
-
-          <article class="status-card status-wip reveal">
-            <h3>Em evolução</h3>
-            <ul>
-              <li>Testes de regressão da viga com armadura simples</li>
-              <li>Revisão manual das fórmulas e coeficientes</li>
-              <li>Importação de documentos antigos de cálculo</li>
-              <li>Catálogos adicionais de perfis</li>
-            </ul>
-          </article>
-
-          <article class="status-card status-next reveal">
-            <h3>Próximo marco</h3>
-            <ul>
-              <li>Usar cargas e apoios do modelo 3D no solver</li>
-              <li>Casos de carga e combinações</li>
-              <li>Reações, esforços e deformada</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cta-section">
-      <div class="container">
-        <div class="cta-card reveal">
-          <p class="eyebrow">Downloads</p>
-          <h2>Binários em breve.</h2>
-          <p>
-            Os instaladores serão publicados quando a versão 0.2.x estiver
-            estável. Por enquanto, esta página apresenta o projeto e sua
-            arquitetura.
+        <div class="flow">
+          <p class="eyebrow">Projeto</p>
+          <h2>Três abas, um documento.</h2>
+          <p class="section-sub">
+            A mesma aplicação concentra geometria, cargas e resultados. As
+            barras nascem na modelagem e o bloco de cálculo de cada membro
+            acompanha o arquivo salvo.
           </p>
-          <a class="btn btn-primary" href="download.html">Ver página de download</a>
+
+          <ul class="bare-list">
+            <li>
+              <h3>Modelagem</h3>
+              <p>Viewport 3D com nós, barras, apoios e cargas; planos XY, XZ e YZ, grade e snap.</p>
+            </li>
+            <li>
+              <h3>Carregamento</h3>
+              <p>Forças concentradas e momentos, com lista de cargas e edição no inspetor.</p>
+            </li>
+            <li>
+              <h3>Cálculo</h3>
+              <p>Perfil U, U soldado e vigas de concreto com armadura simples ou dupla.</p>
+            </li>
+          </ul>
+
+          <p class="quiet-note">
+            A interface coleta, valida e apresenta. As fórmulas e os
+            coeficientes ficam isolados na <code>lib</code>, em Rust.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite" id="estado">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Estado</p>
+          <h2>O que já calcula.</h2>
+          <p class="section-sub">
+            Tipos em desenvolvimento já podem ser criados e salvos, mas o
+            cálculo avisa que ainda não foi implementado.
+          </p>
+
+          <div class="split">
+            <div>
+              <h3>Ativo</h3>
+              <ul class="tick-list">
+                <li>Perfil U laminado, com catálogo interno</li>
+                <li>Perfil U soldado, com dimensões livres</li>
+                <li>Viga de concreto com armadura dupla</li>
+                <li>Viga de concreto com armadura simples</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>Em desenvolvimento</h3>
+              <ul class="tick-list is-muted">
+                <li>Lajes maciça, nervurada e mista</li>
+                <li>Perfis W, I, L e 2L</li>
+                <li>Barras de madeira</li>
+                <li>Solver 3D com as cargas do modelo</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="quiet-note">
+            As fórmulas passam por revisão manual. Resultados não são gravados:
+            ao abrir um documento, cada barra é recalculada.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite" id="sobre">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Sobre</p>
+          <h2>Quem faz.</h2>
+
+          <div class="about">
+            <div>
+              <p>
+                O StructLab é um projeto pessoal de <strong>Marllon Rangel
+                Pereira Siqueira</strong>, estudante de Engenharia Civil na
+                Universidade Federal de Sergipe. O interesse está em estruturas,
+                programação aplicada à engenharia e métodos numéricos.
+              </p>
+              <p>
+                A proposta é usar o programa como estudo de caso: aproximar o
+                cálculo estrutural do dia a dia de projeto, com normas,
+                unidades coerentes e fórmulas conferidas à mão.
+              </p>
+            </div>
+
+            <dl class="facts">
+              <dt>Formação</dt>
+              <dd>Engenharia Civil — UFS, 6º período</dd>
+
+              <dt>Experiência</dt>
+              <dd>Estágio em Engenharia de Estruturas na Projetar-se: modelagem de estruturas de madeira e aço no Revit, compatibilização com as demais disciplinas e organização de pranchas de concreto armado.</dd>
+
+              <dt>Pesquisa</dt>
+              <dd>FAPITEC-SE / PIBIC (2025–2026): corpos de prova, propriedades mecânicas e MEV para um modelo em elementos finitos. Hoje, análise estatística do controle tecnológico do concreto (NBR 12655).</dd>
+
+              <dt>Ferramentas</dt>
+              <dd>Rust, Python, Qt/QML, Git, Linux, Revit e AutoCAD.</dd>
+
+              <dt>Contato</dt>
+              <dd><a href="mailto:marllonrangelpereirasiqueira@gmail.com">marllonrangelpereirasiqueira@gmail.com</a></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="closing-inner">
+          <div>
+            <h2>Binários em breve.</h2>
+            <p>Os instaladores serão publicados quando a versão 0.2.x estiver estável.</p>
+          </div>
+          <a class="btn btn-ghost" href="download.html">Ver página de download</a>
         </div>
       </div>
     </section>
@@ -378,11 +238,6 @@
       <p>StructLab · 2026 · Projeto pessoal · Feito com Rust e Qt/QML.</p>
     </div>
   </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
-    <img src="" alt="">
-  </div>
 
   <script src="js/main.js"></script>
 </body>
