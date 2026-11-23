@@ -1674,22 +1674,26 @@ h1 {
   text-decoration: underline;
 }
 
-.btn-wa {
-  background: rgba(61, 220, 151, 0.09);
-  border-color: rgba(61, 220, 151, 0.35);
-  color: #7ff0bd;
-}
-
-.btn-wa:hover {
-  border-color: var(--green);
-  color: var(--green);
-}
-
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+}
+
+.contact-address {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-address a {
+  color: var(--blue);
+}
+
+.contact-address a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 760px) {
