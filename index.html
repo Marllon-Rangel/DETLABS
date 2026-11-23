@@ -7,8 +7,6 @@
   <meta name="description" content="StructLab reúne modelagem 3D, carregamento e cálculo estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
   <meta name="theme-color" content="#070a0e">
   <link rel="canonical" href="https://structlab.tail303388.ts.net/">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 
   <meta property="og:type" content="website">
@@ -66,16 +64,21 @@
       <div class="container">
         <div class="intro-head">
           <p class="eyebrow"><span class="dot"></span> v0.2.1 · projeto pessoal</p>
-          <h1>Modelar, carregar e calcular no mesmo documento.</h1>
+
+          <h1 class="hero-logo">
+            <img src="assets/structlab-wordmark.svg" alt="StructLab" width="520" height="260">
+            <span class="sr-only">— modelagem 3D e cálculo estrutural</span>
+          </h1>
+
           <p class="lead">
-            O StructLab é uma aplicação de cálculo estrutural com interface
-            Qt/QML e núcleo em Rust. O objetivo é reunir geometria, cargas e
-            dimensionamento em um só lugar, com as fórmulas isoladas da
-            interface, revisáveis e testáveis.
+            O StructLab reúne modelagem 3D, carregamento e cálculo estrutural
+            em um só documento. O objetivo é cobrir o caminho completo — da
+            imposição das ações às verificações finais — com as fórmulas
+            isoladas da interface.
           </p>
 
           <div class="intro-actions">
-            <a class="btn btn-primary" href="#faz">O que já funciona</a>
+            <a class="btn btn-primary" href="#frentes">Ver as frentes</a>
             <a class="btn btn-ghost" href="projeto.html">Sobre o projeto</a>
           </div>
 
@@ -86,77 +89,119 @@
             <li>Linux</li>
           </ul>
         </div>
+      </div>
+    </section>
 
-        <figure class="intro-shot">
-          <div class="shot-frame">
-            <div class="shot-bar" aria-hidden="true">
-              <span class="shot-dot"></span>
-              <span class="shot-dot"></span>
-              <span class="shot-dot"></span>
-            </div>
-            <img src="assets/screenshots/modelagem.webp" alt="Tela de modelagem 3D do StructLab com um pórtico, apoios e cargas" width="1440" height="900">
+    <section class="section-lite" id="frentes">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Duas frentes</p>
+          <h2>Análise e dimensionamento.</h2>
+          <p class="section-sub">
+            São etapas diferentes, com ritmos diferentes. A análise da
+            estrutura inteira ainda está em desenvolvimento; o dimensionamento
+            de barras já calcula.
+          </p>
+
+          <div class="tabs" role="tablist" aria-label="Frentes do projeto">
+            <button class="tab is-active" type="button" role="tab" id="tab-analise" aria-controls="painel-analise" aria-selected="true">
+              Análise <span class="tab-tag is-wip">em desenvolvimento</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-dimensionamento" aria-controls="painel-dimensionamento" aria-selected="false" tabindex="-1">
+              Dimensionamento <span class="tab-tag is-active">ativo</span>
+            </button>
           </div>
-          <figcaption>Modelagem 3D — viewport wireframe com apoios, cargas e plano de trabalho.</figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <section class="section-lite" id="faz">
-      <div class="container">
-        <div class="flow">
-          <p class="eyebrow">Hoje</p>
-          <h2>O que já funciona.</h2>
-          <p class="section-sub">
-            A base de modelagem e cálculo está de pé. O que entra na tela é
-            convertido para unidades do SI e calculado no núcleo.
-          </p>
+          <div class="tab-panel" id="painel-analise" role="tabpanel" aria-labelledby="tab-analise" tabindex="0">
+            <div class="feature-grid">
+              <div class="feature-copy">
+                <h3>A estrutura inteira, do carregamento à envoltória.</h3>
+                <p>
+                  A modelagem 3D, os apoios e as cargas já estão na interface.
+                  O que falta é levar esses dados ao solver — e transformar o
+                  modelo em esforços.
+                </p>
+                <p>
+                  O próximo marco é resolver a estrutura como um todo: reações,
+                  esforços, deformada, combinações de ações e envoltórias. É o
+                  caminho para sair do membro isolado e verificar cada seção no
+                  estado mais desfavorável.
+                </p>
+                <ul class="status-list">
+                  <li class="is-done">Modelagem, apoios e cargas já disponíveis</li>
+                  <li class="is-wip">Solver 3D em desenvolvimento</li>
+                  <li class="is-next">Combinações e envoltórias no horizonte</li>
+                </ul>
+              </div>
 
-          <ul class="bare-list">
-            <li>
-              <h3>Modelagem 3D</h3>
-              <p>Nós, barras, apoios e cargas em um viewport wireframe, com planos XY, XZ e YZ, grade e snap.</p>
-            </li>
-            <li>
-              <h3>Carregamento</h3>
-              <p>Forças concentradas e momentos, com lista de cargas e edição no inspetor.</p>
-            </li>
-            <li>
-              <h3>Perfis metálicos</h3>
-              <p>Perfil U laminado com catálogo interno e perfil U soldado com dimensões livres.</p>
-            </li>
-            <li>
-              <h3>Vigas de concreto</h3>
-              <p>Armadura simples e dupla: altura útil, linha neutra, deformações, forças e armaduras.</p>
-            </li>
-            <li>
-              <h3>Documento único</h3>
-              <p>Modelo, cargas e o bloco de cálculo de cada membro em um arquivo salvo e versionado.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+              <figure class="feature-shot">
+                <a href="assets/screenshots/analise.webp" data-lightbox aria-label="Ampliar captura da modelagem 3D">
+                  <img src="assets/screenshots/analise.webp" alt="Interface 3D do StructLab com um pórtico de exemplo, apoios e cargas" width="1600" height="1000">
+                </a>
+                <figcaption>Pórtico de exemplo — modelagem 3D com apoios e cargas.</figcaption>
+              </figure>
+            </div>
 
-    <section class="section-lite" id="desenvolvimento">
-      <div class="container">
-        <div class="flow">
-          <p class="eyebrow">Em desenvolvimento</p>
-          <h2>O que ainda está no caminho.</h2>
-          <p class="section-sub">
-            Tipos já podem ser criados, salvos e reabertos. O cálculo avisa
-            quando ainda não foi implementado.
-          </p>
+            <div class="detail-grid is-single">
+              <article class="detail">
+                <img src="assets/diagramas/envoltoria.svg" alt="Diagrama de casos de carga e envoltória de esforços" width="360" height="200">
+                <div>
+                  <h4>Combinações e envoltórias</h4>
+                  <p>
+                    Casos de carga combinados e envoltórias de esforços, para
+                    dimensionar cada seção no estado mais desfavorável.
+                  </p>
+                  <span class="detail-tag">Em breve</span>
+                </div>
+              </article>
+            </div>
+          </div>
 
-          <ul class="tick-list is-muted cols-2" aria-label="Itens em desenvolvimento">
-            <li>Lajes maciça, nervurada e mista</li>
-            <li>Perfis W, I, L e 2L</li>
-            <li>Barras de madeira</li>
-            <li>Cargas e apoios do modelo no solver</li>
-            <li>Casos de carga e combinações</li>
-            <li>Testes da viga com armadura simples</li>
-            <li>Importação de documentos antigos</li>
-            <li>Catálogos adicionais de perfis</li>
-          </ul>
+          <div class="tab-panel" id="painel-dimensionamento" role="tabpanel" aria-labelledby="tab-dimensionamento" tabindex="0" hidden>
+            <div class="feature-grid">
+              <div class="feature-copy">
+                <h3>A seção que resiste ao esforço.</h3>
+                <p>
+                  O dimensionamento já calcula barras de aço sob esforço normal
+                  e seções de concreto sob flexão simples. Para o concreto,
+                  também verifica se a peça atende à solicitação.
+                </p>
+                <p>
+                  As fórmulas ficam no núcleo em Rust; a interface coleta os
+                  dados, converte unidades e apresenta os resultados.
+                </p>
+              </div>
+
+              <figure class="feature-shot">
+                <a href="assets/screenshots/dimensionamento.webp" data-lightbox aria-label="Ampliar captura da aba de cálculo">
+                  <img src="assets/screenshots/dimensionamento.webp" alt="Aba de cálculo do StructLab com uma viga de concreto de armadura dupla e seus resultados" width="1600" height="1000">
+                </a>
+                <figcaption>Viga de concreto com armadura dupla — exemplo de dimensionamento.</figcaption>
+              </figure>
+            </div>
+
+            <div class="detail-grid">
+              <article class="detail">
+                <img src="assets/diagramas/aco.svg" alt="Perfis U laminado e soldado: propriedades tabeladas e medidas livres" width="360" height="210">
+                <h4>Aço — carga resistente</h4>
+                <p>
+                  Barras sujeitas a esforço normal, hoje; em breve, aos demais
+                  esforços. Perfis laminados usam propriedades tabeladas;
+                  soldados, geometria fixa com medidas livres.
+                </p>
+              </article>
+
+              <article class="detail">
+                <img src="assets/diagramas/concreto.svg" alt="Seção retangular de concreto com armadura dupla e cotas" width="360" height="200">
+                <h4>Concreto — dimensionamento e verificação</h4>
+                <p>
+                  Define a seção transversal para o esforço solicitante e
+                  verifica se a peça atende. Em breve, flexão composta,
+                  oblíqua e demais esforços.
+                </p>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -165,10 +210,11 @@
       <div class="container">
         <div class="flow">
           <p class="eyebrow">Onde pode chegar</p>
-          <h2>Do membro isolado à estrutura inteira.</h2>
+          <h2>Do carregamento à verificação final.</h2>
           <p class="section-sub">
-            O próximo marco é usar o modelo 3D como entrada do cálculo. A
-            partir daí, o escopo cresce em etapas.
+            O projeto maduro cobre o caminho completo: impor as ações, analisar
+            a estrutura, combinar os casos, dimensionar e verificar. O escopo
+            cresce em etapas.
           </p>
 
           <div class="roadmap">
@@ -177,15 +223,15 @@
               <ul>
                 <li>Solver 3D com os apoios e as cargas do modelo</li>
                 <li>Reações, esforços e deformada</li>
-                <li>Casos de carga e combinações</li>
+                <li>Combinações de ações e envoltórias</li>
               </ul>
             </div>
             <div>
               <h3>Depois</h3>
               <ul>
                 <li>Lajes e barras de madeira</li>
-                <li>Catálogos completos de perfis</li>
-                <li>Testes de regressão de todos os elementos</li>
+                <li>Perfis W, I, L e 2L</li>
+                <li>Importação de documentos antigos</li>
               </ul>
             </div>
             <div>
@@ -222,6 +268,11 @@
       <p>StructLab · 2026 · Projeto pessoal · Feito com Rust e Qt/QML.</p>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
+    <img src="" alt="">
+  </div>
 
   <script src="js/main.js"></script>
 </body>

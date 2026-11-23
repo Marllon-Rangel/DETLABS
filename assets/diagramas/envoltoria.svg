@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="envoltoria-title">
+  <title id="envoltoria-title">Casos de carga e envoltória de esforços</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 60h300" stroke="#98a6b5" stroke-width="1.6"/>
+    <path d="m60 60-10 14h20z" stroke="#98a6b5" stroke-width="1.4"/>
+    <path d="m300 60-10 14h20z" stroke="#98a6b5" stroke-width="1.4"/>
+
+    <g stroke="#5aa9ff" stroke-width="1.1">
+      <path d="M90 27v27"/><path d="m86 49 4 6 4-6"/>
+      <path d="M130 27v27"/><path d="m126 49 4 6 4-6"/>
+      <path d="M170 27v27"/><path d="m166 49 4 6 4-6"/>
+      <path d="M210 27v27"/><path d="m206 49 4 6 4-6"/>
+      <path d="M250 27v27"/><path d="m246 49 4 6 4-6"/>
+      <path d="M280 27v27"/><path d="m276 49 4 6 4-6"/>
+    </g>
+
+    <path d="M60 70q120 60 240 0" stroke="#3ddc97" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+    <path d="M60 70q120 92 240 0" stroke="#b48ead" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+    <path d="M60 70q120 76 240 0" stroke="#5aa9ff" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+
+    <path d="M60 70q120 118 240 0" fill="rgba(255,107,0,0.07)" stroke="#ff6b00" stroke-width="2"/>
+  </g>
+
+  <text x="180" y="18" fill="#6e7f8f" font-family="ui-monospace, monospace" font-size="7.5" letter-spacing="0.1em" text-anchor="middle">CASOS DE CARGA</text>
+  <text x="180" y="194" fill="#ff9b57" font-family="ui-monospace, monospace" font-size="8" letter-spacing="0.08em" text-anchor="middle">ENVOLTÓRIA</text>
+</svg>
