@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StructLab — Modelagem 3D e cálculo estrutural</title>
-  <meta name="description" content="StructLab reúne modelagem 3D, carregamento e cálculo de perfis metálicos e vigas de concreto no mesmo documento. Projeto pessoal de Marllon Rangel.">
+  <meta name="description" content="StructLab reúne modelagem 3D, carregamento e cálculo estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
   <meta name="theme-color" content="#070a0e">
   <link rel="canonical" href="https://structlab.tail303388.ts.net/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -53,9 +53,9 @@
       </button>
 
       <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
-        <a href="#projeto">Projeto</a>
-        <a href="#estado">Estado</a>
-        <a href="#sobre">Sobre</a>
+        <a class="is-current" href="index.html" aria-current="page">Início</a>
+        <a href="projeto.html">Projeto</a>
+        <a href="sobre.html">Sobre</a>
         <a class="nav-cta" href="download.html">Download</a>
       </nav>
     </div>
@@ -66,24 +66,24 @@
       <div class="container">
         <div class="intro-head">
           <p class="eyebrow"><span class="dot"></span> v0.2.1 · projeto pessoal</p>
-          <h1>Modelagem e cálculo estrutural em um só programa.</h1>
+          <h1>Modelar, carregar e calcular no mesmo documento.</h1>
           <p class="lead">
-            O StructLab reúne modelagem 3D, carregamento e dimensionamento no
-            mesmo documento. O cálculo vive em um núcleo em Rust, separado da
-            interface.
+            O StructLab é uma aplicação de cálculo estrutural com interface
+            Qt/QML e núcleo em Rust. O objetivo é reunir geometria, cargas e
+            dimensionamento em um só lugar, com as fórmulas isoladas da
+            interface, revisáveis e testáveis.
           </p>
 
           <div class="intro-actions">
-            <a class="btn btn-primary" href="#projeto">Conhecer o projeto</a>
-            <a class="btn btn-ghost" href="download.html">
-              Download <span class="badge">em breve</span>
-            </a>
+            <a class="btn btn-primary" href="#faz">O que já funciona</a>
+            <a class="btn btn-ghost" href="projeto.html">Sobre o projeto</a>
           </div>
 
           <ul class="hero-badges" aria-label="Tecnologias e normas">
             <li>Rust</li>
             <li>Qt 6 / QML</li>
             <li>NBR 6118</li>
+            <li>Linux</li>
           </ul>
         </div>
 
@@ -101,117 +101,101 @@
       </div>
     </section>
 
-    <section class="section-lite" id="projeto">
+    <section class="section-lite" id="faz">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Projeto</p>
-          <h2>Três abas, um documento.</h2>
+          <p class="eyebrow">Hoje</p>
+          <h2>O que já funciona.</h2>
           <p class="section-sub">
-            A mesma aplicação concentra geometria, cargas e resultados. As
-            barras nascem na modelagem e o bloco de cálculo de cada membro
-            acompanha o arquivo salvo.
+            A base de modelagem e cálculo está de pé. O que entra na tela é
+            convertido para unidades do SI e calculado no núcleo.
           </p>
 
           <ul class="bare-list">
             <li>
-              <h3>Modelagem</h3>
-              <p>Viewport 3D com nós, barras, apoios e cargas; planos XY, XZ e YZ, grade e snap.</p>
+              <h3>Modelagem 3D</h3>
+              <p>Nós, barras, apoios e cargas em um viewport wireframe, com planos XY, XZ e YZ, grade e snap.</p>
             </li>
             <li>
               <h3>Carregamento</h3>
               <p>Forças concentradas e momentos, com lista de cargas e edição no inspetor.</p>
             </li>
             <li>
-              <h3>Cálculo</h3>
-              <p>Perfil U, U soldado e vigas de concreto com armadura simples ou dupla.</p>
+              <h3>Perfis metálicos</h3>
+              <p>Perfil U laminado com catálogo interno e perfil U soldado com dimensões livres.</p>
+            </li>
+            <li>
+              <h3>Vigas de concreto</h3>
+              <p>Armadura simples e dupla: altura útil, linha neutra, deformações, forças e armaduras.</p>
+            </li>
+            <li>
+              <h3>Documento único</h3>
+              <p>Modelo, cargas e o bloco de cálculo de cada membro em um arquivo salvo e versionado.</p>
             </li>
           </ul>
-
-          <p class="quiet-note">
-            A interface coleta, valida e apresenta. As fórmulas e os
-            coeficientes ficam isolados na <code>lib</code>, em Rust.
-          </p>
         </div>
       </div>
     </section>
 
-    <section class="section-lite" id="estado">
+    <section class="section-lite" id="desenvolvimento">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Estado</p>
-          <h2>O que já calcula.</h2>
+          <p class="eyebrow">Em desenvolvimento</p>
+          <h2>O que ainda está no caminho.</h2>
           <p class="section-sub">
-            Tipos em desenvolvimento já podem ser criados e salvos, mas o
-            cálculo avisa que ainda não foi implementado.
+            Tipos já podem ser criados, salvos e reabertos. O cálculo avisa
+            quando ainda não foi implementado.
           </p>
 
-          <div class="split">
-            <div>
-              <h3>Ativo</h3>
-              <ul class="tick-list">
-                <li>Perfil U laminado, com catálogo interno</li>
-                <li>Perfil U soldado, com dimensões livres</li>
-                <li>Viga de concreto com armadura dupla</li>
-                <li>Viga de concreto com armadura simples</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3>Em desenvolvimento</h3>
-              <ul class="tick-list is-muted">
-                <li>Lajes maciça, nervurada e mista</li>
-                <li>Perfis W, I, L e 2L</li>
-                <li>Barras de madeira</li>
-                <li>Solver 3D com as cargas do modelo</li>
-              </ul>
-            </div>
-          </div>
-
-          <p class="quiet-note">
-            As fórmulas passam por revisão manual. Resultados não são gravados:
-            ao abrir um documento, cada barra é recalculada.
-          </p>
+          <ul class="tick-list is-muted cols-2" aria-label="Itens em desenvolvimento">
+            <li>Lajes maciça, nervurada e mista</li>
+            <li>Perfis W, I, L e 2L</li>
+            <li>Barras de madeira</li>
+            <li>Cargas e apoios do modelo no solver</li>
+            <li>Casos de carga e combinações</li>
+            <li>Testes da viga com armadura simples</li>
+            <li>Importação de documentos antigos</li>
+            <li>Catálogos adicionais de perfis</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section-lite" id="sobre">
+    <section class="section-lite" id="futuro">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Sobre</p>
-          <h2>Quem faz.</h2>
+          <p class="eyebrow">Onde pode chegar</p>
+          <h2>Do membro isolado à estrutura inteira.</h2>
+          <p class="section-sub">
+            O próximo marco é usar o modelo 3D como entrada do cálculo. A
+            partir daí, o escopo cresce em etapas.
+          </p>
 
-          <div class="about">
+          <div class="roadmap">
             <div>
-              <p>
-                O StructLab é um projeto pessoal de <strong>Marllon Rangel
-                Pereira Siqueira</strong>, estudante de Engenharia Civil na
-                Universidade Federal de Sergipe. O interesse está em estruturas,
-                programação aplicada à engenharia e métodos numéricos.
-              </p>
-              <p>
-                A proposta é usar o programa como estudo de caso: aproximar o
-                cálculo estrutural do dia a dia de projeto, com normas,
-                unidades coerentes e fórmulas conferidas à mão.
-              </p>
+              <h3>Próximo</h3>
+              <ul>
+                <li>Solver 3D com os apoios e as cargas do modelo</li>
+                <li>Reações, esforços e deformada</li>
+                <li>Casos de carga e combinações</li>
+              </ul>
             </div>
-
-            <dl class="facts">
-              <dt>Formação</dt>
-              <dd>Engenharia Civil — UFS, 6º período</dd>
-
-              <dt>Experiência</dt>
-              <dd>Estágio em Engenharia de Estruturas na Projetar-se: modelagem de estruturas de madeira e aço no Revit, compatibilização com as demais disciplinas e organização de pranchas de concreto armado.</dd>
-
-              <dt>Pesquisa</dt>
-              <dd>FAPITEC-SE / PIBIC (2025–2026): corpos de prova, propriedades mecânicas e MEV para um modelo em elementos finitos. Hoje, análise estatística do controle tecnológico do concreto (NBR 12655).</dd>
-
-              <dt>Ferramentas</dt>
-              <dd>Rust, Python, Qt/QML, Git, Linux, Revit e AutoCAD.</dd>
-
-              <dt>Contato</dt>
-              <dd><a href="mailto:marllonrangelpereirasiqueira@gmail.com">marllonrangelpereirasiqueira@gmail.com</a></dd>
-            </dl>
+            <div>
+              <h3>Depois</h3>
+              <ul>
+                <li>Lajes e barras de madeira</li>
+                <li>Catálogos completos de perfis</li>
+                <li>Testes de regressão de todos os elementos</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Mais adiante</h3>
+              <ul>
+                <li>Verificações normativas completas</li>
+                <li>Relatórios de cálculo</li>
+                <li>Binários para Linux e Windows</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -221,10 +205,10 @@
       <div class="container">
         <div class="closing-inner">
           <div>
-            <h2>Binários em breve.</h2>
-            <p>Os instaladores serão publicados quando a versão 0.2.x estiver estável.</p>
+            <h2>Quer entender como o projeto é organizado?</h2>
+            <p>Arquitetura, evolução e acesso ao repositório privado.</p>
           </div>
-          <a class="btn btn-ghost" href="download.html">Ver página de download</a>
+          <a class="btn btn-ghost" href="projeto.html">Sobre o projeto</a>
         </div>
       </div>
     </section>

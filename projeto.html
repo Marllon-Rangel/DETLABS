@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre o projeto — StructLab</title>
+  <meta name="description" content="Como o StructLab é organizado: arquitetura em quatro camadas, evolução do projeto e acesso ao repositório privado.">
+  <meta name="theme-color" content="#070a0e">
+  <link rel="canonical" href="https://structlab.tail303388.ts.net/projeto.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="StructLab">
+  <meta property="og:title" content="Sobre o projeto — StructLab">
+  <meta property="og:description" content="Arquitetura em quatro camadas, evolução do projeto e acesso ao repositório privado.">
+  <meta property="og:url" content="https://structlab.tail303388.ts.net/projeto.html">
+  <meta property="og:image" content="https://structlab.tail303388.ts.net/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sobre o projeto — StructLab">
+  <meta name="twitter:description" content="Arquitetura em quatro camadas, evolução do projeto e acesso ao repositório privado.">
+  <meta name="twitter:image" content="https://structlab.tail303388.ts.net/assets/og-image.png">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="StructLab — início">
+        <img src="assets/structlab-wordmark.svg" alt="StructLab" width="260" height="130">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false">
+        <span class="sr-only">Abrir menu</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a class="is-current" href="projeto.html" aria-current="page">Projeto</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="nav-cta" href="download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Sobre o projeto</p>
+          <h1>Engenharia separada da interface.</h1>
+          <p class="lead">
+            O StructLab nasceu de uma regra simples: fórmula nova ou alterada
+            só no núcleo. A interface não conhece coeficientes nem equações —
+            ela coleta, valida e apresenta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Arquitetura</p>
+          <h2>Quatro camadas, uma responsabilidade cada.</h2>
+          <p class="section-sub">
+            Cada camada conversa apenas com a vizinha. Isso mantém o cálculo
+            testável e permite trocar a interface sem tocar nas fórmulas.
+          </p>
+
+          <ol class="layers">
+            <li>
+              <span class="num">01</span>
+              <h3>Interface — Qt/QML</h3>
+              <p>Viewport, formulários, inspetor e resultados. Apenas desenho, texto e sinais.</p>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <h3>Ponte — Rust</h3>
+              <p>Comandos entre a interface e o cálculo: documento, catálogo de perfis e materiais.</p>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <h3>Elementos</h3>
+              <p>Registro de tipos, validação de dados e conversão das unidades de tela para o SI.</p>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <h3>Núcleo — Rust puro</h3>
+              <p>Structs e fórmulas de engenharia, sem Qt, sem JSON e sem interface.</p>
+            </li>
+          </ol>
+
+          <p class="note-line">
+            Resultados não são gravados: ao abrir um documento, cada barra é
+            recalculada. Fórmulas e coeficientes passam por revisão manual.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Evolução</p>
+          <h2>Como chegou até aqui.</h2>
+
+          <ol class="timeline">
+            <li>
+              <span class="when">29–30 de outubro de 2026</span>
+              <h3>Nasce a interface</h3>
+              <p>O cálculo em Rust ganha uma tela Qt/QML, com salvar e abrir documentos em JSON.</p>
+            </li>
+            <li>
+              <span class="when">01–02 de novembro</span>
+              <h3>Catálogo e flambagem</h3>
+              <p>Perfil U com catálogo interno, área efetiva e verificação de flambagem.</p>
+            </li>
+            <li>
+              <span class="when">12 de novembro</span>
+              <h3>Viga de concreto</h3>
+              <p>Primeiro elemento de concreto armado, com coeficientes normativos e revisão manual.</p>
+            </li>
+            <li>
+              <span class="when">14 de novembro</span>
+              <h3>Arquitetura multi-tipo</h3>
+              <p>Categorias, registro de tipos e catálogo de aços. A interface deixa de ser monolítica.</p>
+            </li>
+            <li>
+              <span class="when">20 de novembro</span>
+              <h3>Três abas integradas</h3>
+              <p>Modelagem, carregamento e cálculo no mesmo documento. A armadura simples entra na aba Cálculo.</p>
+            </li>
+            <li>
+              <span class="when">Hoje</span>
+              <h3>Revisão e testes</h3>
+              <p>Testes de regressão, revisão das fórmulas e preparação do solver 3D.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Acesso</p>
+          <h2>Repositório privado.</h2>
+
+          <div class="access">
+            <h3>Código e histórico completos</h3>
+            <p>
+              O código-fonte fica em um repositório privado, com histórico de
+              commits, testes e documentação técnica. O site apresenta o
+              projeto; não distribui o código.
+            </p>
+            <p>
+              Quem precisa acompanhar, revisar ou contribuir pode pedir acesso
+              pelo WhatsApp. O acesso é individual.
+            </p>
+
+            <div class="access-actions">
+              <a class="btn btn-wa" href="https://wa.me/5579981669301?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20acesso%20ao%20reposit%C3%B3rio%20do%20StructLab." target="_blank" rel="noopener">
+                Pedir acesso no WhatsApp
+              </a>
+              <a class="btn btn-ghost" href="https://server.tail303388.ts.net/Marllon_Rangel/StructLab" target="_blank" rel="noopener">
+                Abrir repositório
+              </a>
+            </div>
+
+            <p class="fine">
+              O repositório exige usuário e senha. Sem login, o Gitea responde
+              “não encontrado” — é assim que ele protege projetos privados.
+              <a href="https://server.tail303388.ts.net/user/login" target="_blank" rel="noopener">Já tenho acesso — entrar no Gitea</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="index.html" aria-label="StructLab">
+        <img src="assets/structlab-wordmark.svg" alt="StructLab" width="160" height="80">
+      </a>
+      <p>StructLab · 2026 · Projeto pessoal · Feito com Rust e Qt/QML.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
