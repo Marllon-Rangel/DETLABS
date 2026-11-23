@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-labelledby="lajes-title">
+  <title id="lajes-title">Lajes maciça, nervurada e mista</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- maciça -->
+    <rect x="24" y="36" width="80" height="42" fill="rgba(90,169,255,0.08)" stroke="#5aa9ff" stroke-width="1.6"/>
+
+    <!-- nervurada -->
+    <path d="M140 36h80v12h-80z" fill="rgba(90,169,255,0.08)" stroke="#5aa9ff" stroke-width="1.6"/>
+    <rect x="148" y="48" width="8" height="30" fill="rgba(90,169,255,0.06)" stroke="#5aa9ff" stroke-width="1.3"/>
+    <rect x="176" y="48" width="8" height="30" fill="rgba(90,169,255,0.06)" stroke="#5aa9ff" stroke-width="1.3"/>
+    <rect x="204" y="48" width="8" height="30" fill="rgba(90,169,255,0.06)" stroke="#5aa9ff" stroke-width="1.3"/>
+
+    <!-- mista -->
+    <rect x="256" y="36" width="80" height="26" fill="rgba(90,169,255,0.08)" stroke="#5aa9ff" stroke-width="1.6"/>
+    <path d="M256 68l10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8" stroke="#ff6b00" stroke-width="1.7"/>
+    <path d="M256 74h80" stroke="#2a3a4a" stroke-width="1"/>
+  </g>
+
+  <text x="64" y="102" fill="#98a6b5" font-family="ui-monospace, monospace" font-size="7" letter-spacing="0.08em" text-anchor="middle">MACIÇA</text>
+  <text x="180" y="102" fill="#98a6b5" font-family="ui-monospace, monospace" font-size="7" letter-spacing="0.08em" text-anchor="middle">NERVURADA</text>
+  <text x="296" y="102" fill="#98a6b5" font-family="ui-monospace, monospace" font-size="7" letter-spacing="0.08em" text-anchor="middle">MISTA</text>
+</svg>
