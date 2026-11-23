@@ -7,7 +7,9 @@
   <meta name="description" content="StructLab reúne modelagem 3D, carregamento e cálculo estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
   <meta name="theme-color" content="#070a0e">
   <link rel="canonical" href="https://structlab.tail303388.ts.net/">
-  <link rel="stylesheet" href="css/style.css?v=20261122">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261123">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261123">
+  <link rel="stylesheet" href="css/style.css?v=20261123">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -98,17 +100,17 @@
           <p class="eyebrow">Duas frentes</p>
           <h2>Análise e dimensionamento.</h2>
           <p class="section-sub">
-            São etapas diferentes, com ritmos diferentes. A análise da
-            estrutura inteira ainda está em desenvolvimento; o dimensionamento
-            de barras já calcula.
+            São etapas diferentes, com ritmos diferentes. O dimensionamento já
+            calcula os primeiros casos; a análise da estrutura inteira é o
+            futuro do projeto.
           </p>
 
           <div class="tabs" role="tablist" aria-label="Frentes do projeto">
             <button class="tab is-active" type="button" role="tab" id="tab-analise" aria-controls="painel-analise" aria-selected="true">
-              Análise <span class="tab-tag is-wip">em desenvolvimento</span>
+              Análise <span class="tab-tag is-future">futuro</span>
             </button>
             <button class="tab" type="button" role="tab" id="tab-dimensionamento" aria-controls="painel-dimensionamento" aria-selected="false" tabindex="-1">
-              Dimensionamento <span class="tab-tag is-active">ativo</span>
+              Dimensionamento <span class="tab-tag is-wip">em desenvolvimento</span>
             </button>
           </div>
 
@@ -129,7 +131,7 @@
                 </p>
                 <ul class="status-list">
                   <li class="is-done">Modelagem, apoios e cargas já disponíveis</li>
-                  <li class="is-wip">Solver 3D em desenvolvimento</li>
+                  <li class="is-wip">Solver 3D no futuro</li>
                   <li class="is-next">Combinações e envoltórias no horizonte</li>
                 </ul>
               </div>
@@ -162,9 +164,10 @@
               <div class="feature-copy">
                 <h3>A seção que resiste ao esforço.</h3>
                 <p>
-                  O dimensionamento já calcula barras de aço sob esforço normal
-                  e seções de concreto sob flexão simples. Para o concreto,
-                  também verifica se a peça atende à solicitação.
+                  O dimensionamento já calcula os primeiros casos: barras de
+                  aço sob esforço normal e seções de concreto sob flexão
+                  simples. Para o concreto, também verifica se a peça atende à
+                  solicitação.
                 </p>
                 <p>
                   As fórmulas ficam no núcleo em Rust; a interface coleta os

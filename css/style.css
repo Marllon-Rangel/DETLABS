@@ -1778,10 +1778,10 @@ h1 {
   color: #e0a33a;
 }
 
-.tab-tag.is-active {
-  border-color: rgba(61, 220, 151, 0.3);
-  background: rgba(61, 220, 151, 0.08);
-  color: var(--green);
+.tab-tag.is-future {
+  border-color: rgba(90, 169, 255, 0.3);
+  background: rgba(90, 169, 255, 0.08);
+  color: var(--blue);
 }
 
 .tab-panel {
