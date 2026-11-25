@@ -7,6 +7,6 @@
   <path d="M176 140v16M376 140v16" stroke="#FF6B00" stroke-width="3" stroke-linecap="round"/>
   <text x="400" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" letter-spacing="4" fill="#FF6B00">WORKBENCH</text>
 
-  <text x="360" y="232" text-anchor="middle" font-family="DejaVu Sans, ui-sans-serif, sans-serif" font-size="20" fill="#F2F6FB">Laboratory of Analysis of Building Structures,</text>
+  <text x="360" y="232" text-anchor="middle" font-family="DejaVu Sans, ui-sans-serif, sans-serif" font-size="20" fill="#F2F6FB">Laboratory of Analysis of Structures,</text>
   <text x="360" y="258" text-anchor="middle" font-family="DejaVu Sans, ui-sans-serif, sans-serif" font-size="20" fill="#F2F6FB">Dimensioning, Engineering and Technology</text>
 </svg>
