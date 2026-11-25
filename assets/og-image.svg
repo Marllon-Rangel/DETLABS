@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#5AA9FF" stop-opacity="0.16"/>
+      <stop offset="70%" stop-color="#5AA9FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" fill="none" stroke="#5AA9FF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#070a0e"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <text x="600" y="300" text-anchor="middle" font-family="DejaVu Sans, ui-sans-serif, sans-serif" font-weight="bold" font-size="162" letter-spacing="-4">
+    <tspan fill="#FF6B00">L</tspan><tspan fill="#F2F6FB">ABS</tspan><tspan fill="#5AA9FF">DET</tspan>
+  </text>
+
+  <path d="M300 348h300" stroke="#FF6B00" stroke-width="7" stroke-linecap="round"/>
+  <path d="M300 334v28M600 334v28" stroke="#FF6B00" stroke-width="4" stroke-linecap="round"/>
+  <text x="626" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" letter-spacing="6" fill="#FF6B00">WORKBENCH</text>
+
+  <text x="600" y="470" text-anchor="middle" font-family="DejaVu Sans, ui-sans-serif, sans-serif" font-size="30" fill="#98A6B5">Análise e dimensionamento estrutural</text>
+  <text x="600" y="540" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="3" fill="#6E7F8F">RUST · QT/QML · NBR 6118</text>
+</svg>

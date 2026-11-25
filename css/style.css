@@ -1,5 +1,5 @@
 /* ==========================================================================
-   StructLab — site institucional
+   LABSDET Workbench — site institucional
    Tema escuro, layout responsivo, sem dependências externas.
    ========================================================================== */
 
@@ -1721,7 +1721,7 @@ h1 {
 }
 
 .hero-logo img {
-  width: min(480px, 100%);
+  width: min(600px, 100%);
   height: auto;
 }
 
