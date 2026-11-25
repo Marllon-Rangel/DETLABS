@@ -14,7 +14,7 @@
   <rect width="1200" height="630" fill="url(#glow)"/>
 
   <text x="600" y="300" text-anchor="middle" font-family="DejaVu Sans, ui-sans-serif, sans-serif" font-weight="bold" font-size="162" letter-spacing="-4">
-    <tspan fill="#FF6B00">L</tspan><tspan fill="#F2F6FB">ABS</tspan><tspan fill="#5AA9FF">DET</tspan>
+    <tspan fill="#FF6B00">LABS</tspan><tspan fill="#5AA9FF">DET</tspan>
   </text>
 
   <path d="M300 348h300" stroke="#FF6B00" stroke-width="7" stroke-linecap="round"/>
