@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://structlab.tail303388.ts.net/sitemap.xml
+Sitemap: https://marllon-rangel.github.io/DETLABS/sitemap.xml

@@ -3,35 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sobre o projeto — LABSDET Workbench</title>
-  <meta name="description" content="Como o LABSDET Workbench é organizado: arquitetura em quatro camadas, evolução do projeto e acesso ao repositório privado.">
+  <title>Arquitetura &amp; Projeto — DETLABS</title>
+  <meta name="description" content="Arquitetura e decisões de engenharia do DETLABS: motores numéricos em Rust puro, interface Qt 6 / QML, pontes C/C++ com cxx-qt e acesso ao repositório privado.">
   <meta name="theme-color" content="#070a0e">
-  <link rel="canonical" href="https://structlab.tail303388.ts.net/projeto.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261125">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261125">
-  <link rel="stylesheet" href="css/style.css?v=20261125">
+  <link rel="canonical" href="https://marllon-rangel.github.io/DETLABS/projeto.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229">
+  <link rel="stylesheet" href="css/style.css?v=20261229">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="LABSDET Workbench">
-  <meta property="og:title" content="Sobre o projeto — LABSDET Workbench">
-  <meta property="og:description" content="Arquitetura em quatro camadas, evolução do projeto e acesso ao repositório privado.">
-  <meta property="og:url" content="https://structlab.tail303388.ts.net/projeto.html">
-  <meta property="og:image" content="https://structlab.tail303388.ts.net/assets/og-image.png?v=20261125b">
+  <meta property="og:site_name" content="DETLABS">
+  <meta property="og:title" content="Arquitetura &amp; Projeto — DETLABS">
+  <meta property="og:description" content="Decisões de engenharia em Rust, Qt 6 / QML e C/C++ (cxx-qt), separação de camadas e acesso ao repositório privado.">
+  <meta property="og:url" content="https://marllon-rangel.github.io/DETLABS/projeto.html">
+  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sobre o projeto — LABSDET Workbench">
-  <meta name="twitter:description" content="Arquitetura em quatro camadas, evolução do projeto e acesso ao repositório privado.">
-  <meta name="twitter:image" content="https://structlab.tail303388.ts.net/assets/og-image.png?v=20261125b">
+  <meta name="twitter:title" content="Arquitetura &amp; Projeto — DETLABS">
+  <meta name="twitter:description" content="Decisões de engenharia em Rust, Qt 6 / QML e C/C++ (cxx-qt), separação de camadas e acesso ao repositório privado.">
+  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="LABSDET Workbench — início">
-        <img src="assets/labsdet-wordmark.svg?v=20261125b" alt="LABSDET Workbench" width="720" height="220">
+      <a class="brand" href="index.html" aria-label="DETLABS — início">
+        <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
+        <span class="brand-ver">v0.2.1</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false">
@@ -42,8 +44,8 @@
       <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
         <a href="index.html">Início</a>
         <a class="is-current" href="projeto.html" aria-current="page">Projeto</a>
+        <a href="roadmap.html">Roadmap</a>
         <a href="sobre.html">Sobre</a>
-        <a class="nav-cta" href="download.html">Download</a>
       </nav>
     </div>
   </header>
@@ -55,129 +57,217 @@
           <p class="eyebrow">Sobre o projeto</p>
           <h1>Engenharia separada da interface.</h1>
           <p class="lead">
-            O LABSDET Workbench nasceu de uma regra simples: fórmula nova ou alterada
-            só no núcleo. A interface não conhece coeficientes nem equações —
-            ela coleta, valida e apresenta.
+            O DETLABS parte de uma premissa inegociável: matrizes de rigidez,
+            equações constitutivas e verificações estruturais vivem apenas no
+            núcleo em Rust. A interface não contém fórmulas nem coeficientes —
+            ela captura a geometria, valida entradas e renderiza resultados.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="section-lite">
+    <section class="section-lite section-tight-top" aria-labelledby="decisoes-stack">
+      <div class="container">
+        <div class="arch-overview-grid">
+          <div class="arch-decisions">
+            <p class="eyebrow">Decisões de engenharia</p>
+            <h2 id="decisoes-stack">Por que Rust, Qt/QML e C/C++.</h2>
+
+            <div class="arch-decision-list">
+              <article class="card card-accent-orange">
+                <h3><span class="text-orange">Rust</span> · Linguagem do Núcleo</h3>
+                <p>
+                  Linguagem compilada de sistemas com tipagem forte, segurança
+                  de memória garantida em tempo de compilação (sem
+                  <em>garbage collector</em>) e desempenho equivalente a C/C++ —
+                  ideal para álgebra linear esparsa, análise matricial e MEF.
+                </p>
+              </article>
+
+              <article class="card card-accent-blue">
+                <h3><span class="text-accent">Qt 6 / QML</span> · Framework de Interface</h3>
+                <p>
+                  Framework multiplataforma consolidado que alia renderização
+                  acelerada por hardware à linguagem declarativa QML, entregando
+                  viewport 3D fluido, grades espaciais e painéis nativos.
+                </p>
+              </article>
+
+              <article class="card card-accent-green">
+                <h3><span class="text-green">C / C++</span> · Pontes &amp; Interoperabilidade</h3>
+                <p>
+                  Controle direto de memória e ABI estável utilizados com
+                  <code>cxx-qt</code> como ponte entre Rust e Qt/QML — com plano
+                  arquitetural de migrar para <strong>Qt for Rust</strong>
+                  conforme o binding oficial amadurecer.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="arch-tech-panel" aria-label="Resumo visual das tecnologias">
+            <div class="arch-tech-brand">
+              <img src="assets/logo.webp?v=20261229" alt="Logo DETLABS" width="68" height="68">
+              <div>
+                <div class="arch-tech-name"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></div>
+                <div class="arch-tech-sub">Análise &amp; Dimensionamento Estrutural</div>
+              </div>
+            </div>
+
+            <div class="arch-divider"></div>
+
+            <p class="arch-tech-label">Tecnologias &amp; Linguagens</p>
+            <div class="tech-badges-grid">
+              <div class="tech-tile">
+                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="24" stroke="#ff6b00" stroke-width="3.2" stroke-dasharray="6 3"/>
+                  <circle cx="32" cy="32" r="16" stroke="#ff6b00" stroke-width="2.2"/>
+                  <text x="32" y="38" fill="#e8eef5" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle">R</text>
+                </svg>
+                <span>Rust</span>
+              </div>
+              <div class="tech-tile">
+                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
+                  <polygon points="10,16 50,16 56,22 56,48 16,48 10,42" fill="rgba(61,220,151,0.14)" stroke="#3ddc97" stroke-width="2.4" stroke-linejoin="round"/>
+                  <text x="33" y="38" fill="#3ddc97" font-family="sans-serif" font-size="17" font-weight="800" text-anchor="middle">Qt</text>
+                </svg>
+                <span>Qt 6 / QML</span>
+              </div>
+              <div class="tech-tile">
+                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
+                  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" fill="rgba(90,169,255,0.14)" stroke="#5aa9ff" stroke-width="2.4"/>
+                  <text x="32" y="38" fill="#e8eef5" font-family="sans-serif" font-size="20" font-weight="800" text-anchor="middle">C</text>
+                </svg>
+                <span>C</span>
+              </div>
+              <div class="tech-tile">
+                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
+                  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" fill="rgba(76,141,255,0.18)" stroke="#4c8dff" stroke-width="2.4"/>
+                  <text x="32" y="37" fill="#e8eef5" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="middle">C++</text>
+                </svg>
+                <span>C++</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite section-border-top" aria-labelledby="camadas-software">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Arquitetura</p>
-          <h2>Quatro camadas, uma responsabilidade cada.</h2>
+          <p class="eyebrow">Organização interna</p>
+          <h2 id="camadas-software">Quatro camadas, responsabilidades isoladas.</h2>
           <p class="section-sub">
-            Cada camada conversa apenas com a vizinha. Isso mantém o cálculo
-            testável e permite trocar a interface sem tocar nas fórmulas.
+            Cada camada conversa apenas com a vizinha imediata. Isso mantém os
+            motores matemáticos auditáveis por testes unitários puros e permite
+            evoluir a camada gráfica sem tocar na mecânica das estruturas.
           </p>
 
           <ol class="layers">
             <li>
               <span class="num">01</span>
-              <h3>Interface — Qt/QML</h3>
-              <p>Viewport, formulários, inspetor e resultados. Apenas desenho, texto e sinais.</p>
+              <h3>Interface — Qt 6 / QML</h3>
+              <p>Viewport 3D, planos de trabalho móveis (XY, XZ, YZ), ferramentas de modelagem, inspetor de propriedades e futura plotagem de diagramas.</p>
             </li>
             <li>
               <span class="num">02</span>
-              <h3>Ponte — Rust</h3>
-              <p>Comandos entre a interface e o cálculo: documento, catálogo de perfis e materiais.</p>
+              <h3>Ponte Nativa — C / C++ (<code>cxx-qt</code>)</h3>
+              <p>Tradução segura de comandos, sinais e modelos de dados entre a árvore declarativa QML e as estruturas em Rust.</p>
             </li>
             <li>
               <span class="num">03</span>
-              <h3>Elementos</h3>
-              <p>Registro de tipos, validação de dados e conversão das unidades de tela para o SI.</p>
+              <h3>Domínio &amp; Modelo Estrutural — Rust</h3>
+              <p>Topologia espacial de nós e barras, eixos locais, materiais, seções transversais, vínculos nodais e conversão consistente para o SI.</p>
             </li>
             <li>
               <span class="num">04</span>
-              <h3>Núcleo — Rust puro</h3>
-              <p>Structs e fórmulas de engenharia, sem Qt, sem JSON e sem interface.</p>
+              <h3>Motores Numéricos — Rust puro</h3>
+              <p>Formulação matricial da rigidez 3D (1ª ordem), futura análise térmica, Elementos Finitos 2D e módulos de dimensionamento — sem Qt e sem UI.</p>
             </li>
           </ol>
 
           <p class="note-line">
-            Resultados não são gravados: ao abrir um documento, cada barra é
-            recalculada. Fórmulas e coeficientes passam por revisão manual.
+            Fórmulas, matrizes locais e transformações geométricas passam por
+            conferência manual e casos analíticos de referência a cada marco do
+            <a class="inline-link" href="roadmap.html">roadmap</a>.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="section-lite">
+    <section class="section-lite section-border-top" aria-labelledby="galeria-interface">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Evolução</p>
-          <h2>Como chegou até aqui.</h2>
+          <p class="eyebrow">Interface v0.2.1</p>
+          <h2 id="galeria-interface">O ambiente atual em detalhe.</h2>
+          <p class="section-sub">
+            Capturas reais da versão de desenvolvimento em Linux. Clique em
+            qualquer imagem para inspecionar em tamanho original.
+          </p>
+        </div>
 
-          <ol class="timeline">
-            <li>
-              <span class="when">29–30 de outubro de 2026</span>
-              <h3>Nasce a interface</h3>
-              <p>O cálculo em Rust ganha uma tela Qt/QML, com salvar e abrir documentos em JSON.</p>
-            </li>
-            <li>
-              <span class="when">01–02 de novembro</span>
-              <h3>Catálogo e flambagem</h3>
-              <p>Perfil U com catálogo interno, área efetiva e verificação de flambagem.</p>
-            </li>
-            <li>
-              <span class="when">12 de novembro</span>
-              <h3>Viga de concreto</h3>
-              <p>Primeiro elemento de concreto armado, com coeficientes normativos e revisão manual.</p>
-            </li>
-            <li>
-              <span class="when">14 de novembro</span>
-              <h3>Arquitetura multi-tipo</h3>
-              <p>Categorias, registro de tipos e catálogo de aços. A interface deixa de ser monolítica.</p>
-            </li>
-            <li>
-              <span class="when">20 de novembro</span>
-              <h3>Três abas integradas</h3>
-              <p>Modelagem, carregamento e cálculo no mesmo documento. A armadura simples entra na aba Cálculo.</p>
-            </li>
-            <li>
-              <span class="when">Hoje</span>
-              <h3>Revisão e testes</h3>
-              <p>Testes de regressão, revisão das fórmulas e preparação do solver 3D.</p>
-            </li>
-          </ol>
+        <div class="shots-grid" style="margin-top:36px;">
+          <a class="shot-card" href="assets/screenshots/plano-xy.webp?v=20261229" data-lightbox aria-label="Ampliar captura do plano horizontal XY e atalhos rápidos">
+            <img src="assets/screenshots/plano-xy.webp?v=20261229" alt="Ambiente DETLABS com plano horizontal XY ativo, ferramentas de modelagem e lista de atalhos rápidos" width="1920" height="1080" loading="lazy">
+            <div class="shot-caption">
+              <span>Plano XY &amp; ferramentas</span>
+              <span>Grade + Snap</span>
+            </div>
+          </a>
+
+          <a class="shot-card" href="assets/screenshots/plano-yz.webp?v=20261229" data-lightbox aria-label="Ampliar captura do plano vertical YZ sobre pórtico espacial">
+            <img src="assets/screenshots/plano-yz.webp?v=20261229" alt="Plano vertical YZ posicionado em -15,00 m sobre pórtico espacial 3D no DETLABS" width="1920" height="1080" loading="lazy">
+            <div class="shot-caption">
+              <span>Plano vertical YZ (-15,00 m)</span>
+              <span>Planos móveis</span>
+            </div>
+          </a>
+
+          <a class="shot-card" href="assets/screenshots/sobre-app.webp?v=20261229" data-lightbox aria-label="Ampliar captura da janela Sobre do DETLABS v0.2.1">
+            <img src="assets/screenshots/sobre-app.webp?v=20261229" alt="Diálogo Sobre do aplicativo DETLABS versão 0.2.1 exibindo logo oficial e stack Rust, Qt 6, QML e cxx-qt" width="1918" height="1080" loading="lazy">
+            <div class="shot-caption">
+              <span>DETLABS v0.2.1</span>
+              <span>Rust · Qt 6 · cxx-qt</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="section-lite">
+    <section class="section-lite section-border-top" aria-labelledby="acesso-repo">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Acesso</p>
-          <h2>Repositório privado.</h2>
+          <p class="eyebrow">Código-fonte</p>
+          <h2 id="acesso-repo">Repositório privado.</h2>
 
           <div class="access">
-            <h3>Código e histórico completos</h3>
+            <h3>Código, testes e histórico técnico</h3>
             <p>
-              O código-fonte fica em um repositório privado, com histórico de
-              commits, testes e documentação técnica. O site apresenta o
-              projeto; não distribui o código.
+              O código-fonte do aplicativo DETLABS é mantido em repositório
+              privado com histórico completo de commits, suíte de testes e
+              documentação interna. Este site documenta a arquitetura e o
+              progresso público; não distribui o código nem binários nesta fase.
             </p>
             <p>
-              Quem precisa acompanhar, revisar ou contribuir pode pedir acesso
-              por e-mail. Não há cadastro público nem opção de criar conta: o
-              usuário é criado pelo autor após o contato, e o acesso é
-              individual.
+              Professores, pesquisadores ou colegas que desejem acompanhar ou
+              revisar o desenvolvimento podem solicitar acesso individual por
+              e-mail. Não há cadastro aberto no servidor: as credenciais são
+              criadas diretamente pelo autor após contato.
             </p>
 
             <div class="access-actions">
-              <a class="btn btn-primary" href="mailto:marllonrangelpereirasiqueira@gmail.com?subject=Pedido%20de%20acesso%20ao%20LABSDET%20Workbench&body=Ol%C3%A1%2C%20gostaria%20de%20pedir%20acesso%20ao%20reposit%C3%B3rio%20do%20LABSDET%20Workbench.">
-                Pedir acesso por e-mail
+              <a class="btn btn-primary" href="mailto:marllonrangel@academico.ufs.br?subject=Pedido%20de%20acesso%20ao%20DETLABS&body=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20acesso%20ao%20reposit%C3%B3rio%20do%20DETLABS.">
+                Solicitar acesso por e-mail
               </a>
               <a class="btn btn-ghost" href="https://server.tail303388.ts.net/Marllon_Rangel/StructLab" target="_blank" rel="noopener">
-                Abrir repositório
+                Abrir servidor Gitea
               </a>
             </div>
 
             <p class="fine">
-              O repositório exige usuário e senha. Sem login, o Gitea responde
-              “não encontrado” — é assim que ele protege projetos privados.
+              O servidor Gitea opera em rede privada e exige autenticação. Sem
+              login ativo, projetos privados respondem como “não encontrado”.
               <a href="https://server.tail303388.ts.net/user/login" target="_blank" rel="noopener">Já tenho acesso — entrar no Gitea</a>.
             </p>
           </div>
@@ -188,13 +278,29 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="footer-brand" href="index.html" aria-label="LABSDET Workbench">
-        <img src="assets/labsdet-wordmark.svg?v=20261125b" alt="LABSDET Workbench" width="720" height="220">
-      </a>
-      <p>LABSDET Workbench · 2026 · Projeto pessoal · Feito com Rust e Qt/QML.</p>
+      <div class="footer-brand-col">
+        <a class="brand brand-sm" href="index.html" aria-label="DETLABS — início">
+          <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="28" height="28">
+          <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
+        </a>
+        <p class="footer-copy">DETLABS · 2026 · Análise &amp; Dimensionamento Estrutural · Rust + Qt 6 / QML.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="projeto.html">Projeto</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="https://www.youtube.com/channel/UCfjcf1raQqIsraXcqBCpY7g" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:marllonrangel@academico.ufs.br">Contato</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261122"></script>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script src="js/main.js?v=20261229"></script>
 </body>
 </html>

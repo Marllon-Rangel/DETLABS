@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap (v0.1 a v1.0) — DETLABS</title>
+  <meta name="description" content="Planejamento completo do DETLABS da v0.1 à v1.0: modelagem 3D por planos móveis, análise de 1ª ordem, diagramas, efeitos térmicos, MEF 2D e dimensionamento em concreto, aço e madeira.">
+  <meta name="theme-color" content="#070a0e">
+  <link rel="canonical" href="https://marllon-rangel.github.io/DETLABS/roadmap.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229">
+  <link rel="stylesheet" href="css/style.css?v=20261229">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="DETLABS">
+  <meta property="og:title" content="Roadmap (v0.1 a v1.0) — DETLABS">
+  <meta property="og:description" content="Evolução planejada do DETLABS: da modelagem espacial por planos móveis e análise matricial em Rust até elementos finitos 2D e dimensionamento.">
+  <meta property="og:url" content="https://marllon-rangel.github.io/DETLABS/roadmap.html">
+  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roadmap (v0.1 a v1.0) — DETLABS">
+  <meta name="twitter:description" content="Evolução planejada do DETLABS: da modelagem espacial por planos móveis e análise matricial em Rust até elementos finitos 2D e dimensionamento.">
+  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="DETLABS — início">
+        <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
+        <span class="brand-ver">v0.2.1</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false">
+        <span class="sr-only">Abrir menu</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="projeto.html">Projeto</a>
+        <a class="is-current" href="roadmap.html" aria-current="page">Roadmap</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow"><span class="dot"></span> Planejamento completo · v0.1 a v1.0</p>
+          <h1>Roadmap de evolução do DETLABS.</h1>
+          <p class="lead">
+            O desenvolvimento avança em camadas verificáveis: primeiro a
+            geometria espacial e os motores numéricos de análise em Rust; em
+            seguida, os módulos de auxílio ao dimensionamento alimentados por
+            esforços auditados.
+          </p>
+
+          <div class="rm-legend" aria-label="Resumo das fases">
+            <span class="pill pill-green"><span class="pill-dot"></span> v0.1 concluída</span>
+            <span class="pill pill-amber"><span class="pill-dot"></span> v0.2 em andamento (v0.2.1)</span>
+            <span class="pill pill-blue"><span class="pill-dot"></span> v0.3 – v1.0 planejadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite section-tight-top" aria-labelledby="visao-panoramica">
+      <div class="container">
+        <div class="rm-head-bar">
+          <h2 id="visao-panoramica" class="rm-section-title">Visão panorâmica das versões</h2>
+          <div class="rm-filters" role="group" aria-label="Filtrar marcos do roadmap">
+            <button class="rm-filter is-active" type="button" data-rm-filter="all" aria-pressed="true">Todas (10)</button>
+            <button class="rm-filter" type="button" data-rm-filter="done" aria-pressed="false">Concluída</button>
+            <button class="rm-filter" type="button" data-rm-filter="current" aria-pressed="false">Atual</button>
+            <button class="rm-filter" type="button" data-rm-filter="planned" aria-pressed="false">Planejadas</button>
+          </div>
+        </div>
+
+        <div class="rm-matrix">
+          <a class="rm-card is-done" href="#v0-1" data-rm-status="done">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.1</span>
+              <span class="rm-badge">Concluída</span>
+            </div>
+            <h3>Base &amp; Wireframe 3D</h3>
+            <p>Rust + Qt/QML e modelagem por planos móveis.</p>
+          </a>
+
+          <a class="rm-card is-current" href="#v0-2" data-rm-status="current">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.2</span>
+              <span class="rm-badge">Atual</span>
+            </div>
+            <h3>Fluxo &amp; 1ª Ordem</h3>
+            <p>Auxílio na interface, bugfixes e motor elástico linear.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-3" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.3</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Arquivo &amp; Diagramas</h3>
+            <p>Persistência própria e plotagem de esforços N, V, M e T.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-4" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.4</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Testes &amp; Estabilização</h3>
+            <p>Validação de motores, arquivos e interface com casos clássicos.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-5" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.5</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Carregamento Térmico</h3>
+            <p>Ações térmicas (ΔT, α) e novo ciclo completo de validação.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-6" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.6</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Estruturas 2D (MEF)</h3>
+            <p>Placas, lajes e chapas via Método dos Elementos Finitos.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-7" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.7</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Concreto Armado</h3>
+            <p>Ferramentas de auxílio ao dimensionamento integradas ao solver.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-8" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.8</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Estruturas Metálicas</h3>
+            <p>Perfis de aço, catálogo geométrico e verificação no modelo 3D.</p>
+          </a>
+
+          <a class="rm-card is-planned" href="#v0-9" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v0.9</span>
+              <span class="rm-badge">Planejada</span>
+            </div>
+            <h3>Estruturas de Madeira</h3>
+            <p>Propriedades ortotrópicas e fechamento da tríade estrutural.</p>
+          </a>
+
+          <a class="rm-card is-planned is-milestone" href="#v1-0" data-rm-status="planned">
+            <div class="rm-card-top">
+              <span class="rm-ver">v1.0</span>
+              <span class="rm-badge">Marco ★</span>
+            </div>
+            <h3>Validação &amp; Futuro</h3>
+            <p>Auditoria geral com benchmarks analíticos e próximas extensões.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite section-border-top" aria-labelledby="detalhamento-fases">
+      <div class="container">
+        <div class="flow">
+          <p class="eyebrow">Detalhamento técnico</p>
+          <h2 id="detalhamento-fases">O que entra em cada versão.</h2>
+          <p class="section-sub">
+            Cada etapa consolida uma responsabilidade antes de abrir a próxima,
+            preservando o isolamento entre o núcleo em Rust e a camada visual em Qt/QML.
+          </p>
+        </div>
+
+        <div class="rm-stages">
+          <!-- v0.1 -->
+          <article class="rm-stage is-done" id="v0-1" data-rm-status="done">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-done">Fase concluída</span>
+                <h3>Prova de Conceito &amp; Modelagem por Planos</h3>
+              </div>
+              <span class="rm-ver-pill is-done">v0.1 · Concluída</span>
+            </div>
+
+            <div class="rm-stage-grid">
+              <ul class="clean-list is-green">
+                <li><strong>Toolkit definido:</strong> algoritmos e motores de cálculo em <strong>Rust</strong>; interface nativa em <strong>Qt 6 / QML</strong> integrada via pontes em C/C++ (<code>cxx-qt</code>).</li>
+                <li><strong>Modelagem por planos móveis:</strong> planos horizontais (<code>XY</code>) e verticais (<code>XZ</code>, <code>YZ</code>) restringem o espaço livre para capturar coordenadas exatas em 3D.</li>
+                <li><strong>Ancoragem espacial e agrupamento:</strong> recurso <em>Definir nó</em> (<code>Ctrl + Clique</code>) posiciona o plano de referência sobre qualquer nó existente, agilizando pórticos espaciais.</li>
+                <li><strong>Barras fora do plano e vínculos:</strong> lançamento de elementos inclinados entre nós existentes, divisão automática de barras, <code>Trim</code> e apoios com presets (Fixo, Articulado, Móvel).</li>
+              </ul>
+
+              <figure class="rm-stage-media">
+                <a href="assets/screenshots/plano-yz.webp?v=20261229" data-lightbox aria-label="Ampliar captura do plano vertical YZ ativo no DETLABS">
+                  <img src="assets/screenshots/plano-yz.webp?v=20261229" alt="DETLABS com plano de trabalho vertical YZ ativo em -15,00 m sobre pórtico espacial 3D com 12 nós, 13 barras e 6 apoios" width="1920" height="1080" loading="lazy">
+                </a>
+                <figcaption>
+                  <span>Plano vertical YZ (-15,00 m) ativo sobre pórtico 3D</span>
+                  <span>Clique para ampliar</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- v0.2 -->
+          <article class="rm-stage is-current" id="v0-2" data-rm-status="current">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-current">Fase atual · v0.2.1</span>
+                <h3>Fluxo de Modelagem &amp; Análise de 1ª Ordem</h3>
+              </div>
+              <span class="rm-ver-pill is-current">v0.2 · Em andamento</span>
+            </div>
+
+            <div class="rm-dual-cards">
+              <div class="rm-subcard">
+                <h4>Frente 1 · Interface &amp; Usabilidade</h4>
+                <ul class="clean-list is-amber">
+                  <li><strong>Ajustes do fluxo:</strong> refino da sequência de lançamento de nós, barras e apoios no viewport 3D.</li>
+                  <li><strong>Correção de inconsistências:</strong> tratamento de casos-limite geométricos, interseções e seleção espacial.</li>
+                  <li><strong>Ferramentas de auxílio:</strong> inspetor de propriedades para materiais (<code>E</code>, <code>ν</code>), seções retangulares (<code>b</code>, <code>h</code>, <code>A</code>, <code>Iy</code>, <code>Iz</code>, <code>J</code>), rotações e restrições nodais.</li>
+                </ul>
+              </div>
+
+              <div class="rm-subcard">
+                <h4>Frente 2 · Motor de Cálculo em Paralelo</h4>
+                <ul class="clean-list is-amber">
+                  <li><strong>Estruturação teórica:</strong> formulação matricial da rigidez para elementos de pórtico espacial 3D em Rust puro.</li>
+                  <li><strong>Pipeline numérico:</strong> montagem da matriz de rigidez global, imposição de condições de contorno e resolução do sistema linear.</li>
+                  <li><strong>Isolamento arquitetural:</strong> análise linear elástica de <strong>1ª ordem</strong> totalmente desacoplada da interface gráfica.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- v0.3 -->
+          <article class="rm-stage is-planned" id="v0-3" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker">Próxima etapa planejada</span>
+                <h3>Formato de Arquivo &amp; Diagramas de Esforços</h3>
+              </div>
+              <span class="rm-ver-pill">v0.3 · Planejada</span>
+            </div>
+
+            <div class="rm-stage-grid is-diagram">
+              <ul class="clean-list">
+                <li><strong>Formato de arquivo próprio:</strong> persistência estruturada para salvar geometria, materiais, carregamentos e estado do modelo de forma reprodutível.</li>
+                <li><strong>Esforços internos:</strong> cálculo e extração de Esforço Normal (<code>N</code>), Esforço Cortante (<code>V</code>), Momento Fletor (<code>M</code>) e Momento Torçor (<code>T</code>) ao longo das barras.</li>
+                <li><strong>Plotagem no viewport 3D:</strong> extensão da camada QML para desenhar diagramas escaláveis diretamente sobre a estrutura espacial.</li>
+              </ul>
+
+              <figure class="rm-diagram-box">
+                <img src="assets/diagramas/esforcos.svg?v=20261229" alt="Esquema conceitual de diagrama de momento fletor positivo e negativo em pórtico" width="360" height="210" loading="lazy">
+                <figcaption>Esquema conceitual · Plotagem de Momento Fletor</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- v0.4 & v0.5 -->
+          <article class="rm-stage is-planned" id="v0-4" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker">Consolidação</span>
+                <h3>Testes, Bugfixes &amp; Estabilização</h3>
+              </div>
+              <span class="rm-ver-pill">v0.4 · Planejada</span>
+            </div>
+
+            <ul class="clean-list cols-2-list">
+              <li><strong>Bateria de testes:</strong> verificação sistemática do software contra casos clássicos da literatura de análise estrutural.</li>
+              <li><strong>Robustez numérica:</strong> correções e incrementos de estabilidade na resolução matricial elástica e tratamento de vínculos singulares.</li>
+              <li><strong>Persistência &amp; diagramas:</strong> validação de leitura/escrita de arquivos e precisão visual na plotagem de esforços internos.</li>
+              <li><strong>Base congelada:</strong> garantia de regressão zero antes de expandir os tipos de solicitação física.</li>
+            </ul>
+          </article>
+
+          <article class="rm-stage is-planned" id="v0-5" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-orange">Expansão de ações</span>
+                <h3>Carregamento Térmico + Novo Ciclo de Validação</h3>
+              </div>
+              <span class="rm-ver-pill is-orange">v0.5 · Planejada</span>
+            </div>
+
+            <ul class="clean-list is-orange cols-2-list">
+              <li><strong>Variação uniforme e gradiente:</strong> imposição de ações térmicas nos elementos estruturais (<code>ΔT</code>, coeficiente de dilatação <code>α</code>).</li>
+              <li><strong>Esforços hiperestáticos:</strong> captura automática das reações e esforços internos induzidos por restrições à deformação térmica.</li>
+              <li><strong>Combinação com cargas mecânicas:</strong> superposição consistente no pipeline linear de 1ª ordem.</li>
+              <li><strong>Repetição do protocolo v0.4:</strong> nova rodada completa de testes analíticos e correções antes de avançar para elementos 2D.</li>
+            </ul>
+          </article>
+
+          <!-- v0.6 -->
+          <article class="rm-stage is-planned" id="v0-6" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-purple">Análise bidimensional</span>
+                <h3>Estruturas 2D via Método dos Elementos Finitos (MEF)</h3>
+              </div>
+              <span class="rm-ver-pill is-purple">v0.6 · Planejada</span>
+            </div>
+
+            <div class="rm-stage-grid is-diagram">
+              <ul class="clean-list is-purple">
+                <li><strong>Além das barras 1D:</strong> introdução de elementos bidimensionais para modelagem de placas, lajes e chapas.</li>
+                <li><strong>Motor MEF em Rust:</strong> geração e discretização de malha, formulação de matrizes de rigidez locais e integração numérica de alto desempenho.</li>
+                <li><strong>Campos contínuos:</strong> preparação do viewport para renderizar mapas de deslocamentos, esforços distribuídos e tensões sobre a malha 2D.</li>
+              </ul>
+
+              <figure class="rm-diagram-box">
+                <img src="assets/diagramas/mef-2d.svg?v=20261229" alt="Discretização de malha bidimensional pelo Método dos Elementos Finitos" width="360" height="210" loading="lazy">
+                <figcaption>Discretização de malha bidimensional · v0.6</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- v0.7 -->
+          <article class="rm-stage is-planned" id="v0-7" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker">Dimensionamento · Módulo 1</span>
+                <h3>Ferramentas para Concreto Armado</h3>
+              </div>
+              <span class="rm-ver-pill">v0.7 · Planejada</span>
+            </div>
+
+            <div class="rm-stage-grid is-diagram">
+              <ul class="clean-list">
+                <li><strong>Foco acadêmico e prático:</strong> rotinas de auxílio ao dimensionamento e à verificação de seções de Concreto Armado.</li>
+                <li><strong>Integração análise → dimensionamento:</strong> aproveitamento direto dos esforços solicitantes obtidos pelo motor estrutural em Rust.</li>
+                <li><strong>Formulações transparentes:</strong> hipóteses, parâmetros e equações isolados no núcleo para facilitar conferência didática e auditoria manual.</li>
+              </ul>
+
+              <figure class="rm-diagram-box">
+                <img src="assets/diagramas/concreto.svg?v=20261229" alt="Seção transversal de concreto armado com estribo e barras longitudinais" width="360" height="210" loading="lazy">
+                <figcaption>Seção de Concreto Armado · Auxílio ao dimensionamento</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- v0.8 -->
+          <article class="rm-stage is-planned" id="v0-8" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-orange">Dimensionamento · Módulo 2</span>
+                <h3>Ferramentas para Estruturas Metálicas</h3>
+              </div>
+              <span class="rm-ver-pill is-orange">v0.8 · Planejada</span>
+            </div>
+
+            <div class="rm-stage-grid is-diagram">
+              <ul class="clean-list is-orange">
+                <li><strong>Auxílio ao dimensionamento metálico:</strong> verificações dedicadas a perfis de aço sob tração, compressão, flexão e esforços combinados.</li>
+                <li><strong>Biblioteca de seções:</strong> catálogo estruturado com propriedades geométricas características de perfis laminados e soldados.</li>
+                <li><strong>Leitura integrada:</strong> consulta imediata de estabilidade e taxas de aproveitamento associadas às barras do modelo 3D.</li>
+              </ul>
+
+              <figure class="rm-diagram-box">
+                <img src="assets/diagramas/aco.svg?v=20261229" alt="Seção transversal de perfil metálico I com eixos principais" width="360" height="210" loading="lazy">
+                <figcaption>Perfil Metálico · Auxílio ao dimensionamento</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- v0.9 -->
+          <article class="rm-stage is-planned" id="v0-9" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-done">Dimensionamento · Módulo 3</span>
+                <h3>Ferramentas para Estruturas de Madeira</h3>
+              </div>
+              <span class="rm-ver-pill is-done">v0.9 · Planejada</span>
+            </div>
+
+            <div class="rm-stage-grid is-diagram">
+              <ul class="clean-list is-green">
+                <li><strong>Tríade estrutural completa:</strong> fechamento dos três grandes sistemas estudados na Engenharia Civil — Concreto, Aço e Madeira.</li>
+                <li><strong>Comportamento do material:</strong> tratamento das propriedades ortotrópicas, classes de resistência e coeficientes modificadores da madeira.</li>
+                <li><strong>Fluxo unificado:</strong> o mesmo ambiente de modelagem espacial e análise alimenta os três módulos de verificação.</li>
+              </ul>
+
+              <figure class="rm-diagram-box">
+                <img src="assets/diagramas/madeira.svg?v=20261229" alt="Seção transversal de elemento de madeira com fibras longitudinais" width="360" height="210" loading="lazy">
+                <figcaption>Tríade de materiais estruturais (v0.7 · v0.8 · v0.9)</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- v1.0 -->
+          <article class="rm-stage is-planned is-milestone" id="v1-0" data-rm-status="planned">
+            <div class="rm-stage-head">
+              <div>
+                <span class="rm-stage-kicker is-done">Marco de consolidação</span>
+                <h3>Conferência Geral, Validação Acadêmica &amp; Futuro</h3>
+              </div>
+              <span class="rm-ver-pill is-done">v1.0 · Marco ★</span>
+            </div>
+
+            <ul class="clean-list is-green cols-2-list">
+              <li><strong>Auditoria completa:</strong> revisão integrada de todos os motores numéricos (1ª ordem, térmico, MEF 2D) e dos três módulos de dimensionamento.</li>
+              <li><strong>Validação acadêmica:</strong> comparação documentada com benchmarks clássicos, bibliografia de referência e soluções analíticas fechadas.</li>
+              <li><strong>Estabilidade de arquivo e interface:</strong> consolidação do fluxo de ponta a ponta entre lançamento geométrico, análise e memória de resultados.</li>
+              <li><strong>Planejamento pós-1.0:</strong> definição das próximas extensões de pesquisa e engenharia a partir de uma base madura.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="closing-inner">
+          <div>
+            <h2>Quer ver como o software é estruturado por dentro?</h2>
+            <p>Conheça as decisões de arquitetura em Rust, Qt 6 / QML e pontes C/C++ (<code>cxx-qt</code>).</p>
+          </div>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="projeto.html">Arquitetura do projeto</a>
+            <a class="btn btn-ghost" href="sobre.html">Falar com o autor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a class="brand brand-sm" href="index.html" aria-label="DETLABS — início">
+          <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="28" height="28">
+          <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
+        </a>
+        <p class="footer-copy">DETLABS · 2026 · Análise &amp; Dimensionamento Estrutural · Rust + Qt 6 / QML.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="projeto.html">Projeto</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="https://www.youtube.com/channel/UCfjcf1raQqIsraXcqBCpY7g" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:marllonrangel@academico.ufs.br">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script src="js/main.js?v=20261229"></script>
+</body>
+</html>

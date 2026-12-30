@@ -19,8 +19,21 @@
       if (event.target.closest("a")) setMenu(false);
     });
 
+    document.addEventListener("click", (event) => {
+      if (
+        nav.classList.contains("open") &&
+        !nav.contains(event.target) &&
+        !navToggle.contains(event.target)
+      ) {
+        setMenu(false);
+      }
+    });
+
     window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMenu(false);
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        navToggle.focus();
+      }
     });
   }
 
@@ -88,15 +101,61 @@
       tab.addEventListener("click", () => activateTab(tab));
 
       tab.addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        if (
+          event.key !== "ArrowRight" &&
+          event.key !== "ArrowLeft" &&
+          event.key !== "Home" &&
+          event.key !== "End"
+        ) {
+          return;
+        }
 
         event.preventDefault();
-        const step = event.key === "ArrowRight" ? 1 : -1;
-        const next = tabs[(index + step + tabs.length) % tabs.length];
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+
+        const next = tabs[nextIndex];
         next.focus();
         activateTab(next);
       });
     });
   }
 
+  // ------------------------------------------------------- filtros roadmap
+  const filterButtons = Array.from(document.querySelectorAll("[data-rm-filter]"));
+  const filterItems = Array.from(document.querySelectorAll("[data-rm-status]"));
+
+  if (filterButtons.length && filterItems.length) {
+    const applyFilter = (selected) => {
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.rmFilter === selected;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      filterItems.forEach((item) => {
+        item.hidden = selected !== "all" && item.dataset.rmStatus !== selected;
+      });
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.rmFilter || "all");
+      });
+    });
+
+    // Ao clicar em uma âncora da matriz, garante que o bloco de destino esteja visível
+    document.querySelectorAll('.rm-card[href^="#"]').forEach((card) => {
+      card.addEventListener("click", () => {
+        const targetId = card.getAttribute("href").slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl && targetEl.hidden) {
+          applyFilter("all");
+        }
+      });
+    });
+  }
 })();

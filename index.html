@@ -3,38 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LABSDET Workbench — modelagem, análise e dimensionamento estrutural</title>
-  <meta name="description" content="LABSDET Workbench reúne modelagem 3D, carregamento, análise e dimensionamento estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
+  <title>DETLABS — Análise &amp; Dimensionamento Estrutural</title>
+  <meta name="description" content="DETLABS reúne modelagem espacial 3D por planos móveis e motores de cálculo estrutural em Rust, com interface nativa em Qt 6 / QML.">
   <meta name="theme-color" content="#070a0e">
-  <link rel="canonical" href="https://structlab.tail303388.ts.net/">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261125">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261125">
-  <link rel="stylesheet" href="css/style.css?v=20261125">
+  <link rel="canonical" href="https://marllon-rangel.github.io/DETLABS/">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229">
+  <link rel="stylesheet" href="css/style.css?v=20261229">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="LABSDET Workbench">
-  <meta property="og:title" content="LABSDET Workbench — modelagem, análise e dimensionamento estrutural">
-  <meta property="og:description" content="Modelagem, carregamento, análise e dimensionamento estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
-  <meta property="og:url" content="https://structlab.tail303388.ts.net/">
-  <meta property="og:image" content="https://structlab.tail303388.ts.net/assets/og-image.png?v=20261125b">
+  <meta property="og:site_name" content="DETLABS">
+  <meta property="og:title" content="DETLABS — Análise &amp; Dimensionamento Estrutural">
+  <meta property="og:description" content="Modelagem 3D por planos móveis e cálculo estrutural em Rust, com interface nativa em Qt 6 / QML.">
+  <meta property="og:url" content="https://marllon-rangel.github.io/DETLABS/">
+  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LABSDET Workbench — modelagem, análise e dimensionamento estrutural">
-  <meta name="twitter:description" content="Modelagem, carregamento, análise e dimensionamento estrutural no mesmo documento, com núcleo em Rust e interface Qt/QML.">
-  <meta name="twitter:image" content="https://structlab.tail303388.ts.net/assets/og-image.png?v=20261125b">
+  <meta name="twitter:title" content="DETLABS — Análise &amp; Dimensionamento Estrutural">
+  <meta name="twitter:description" content="Modelagem 3D por planos móveis e cálculo estrutural em Rust, com interface nativa em Qt 6 / QML.">
+  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "LABSDET Workbench",
+    "name": "DETLABS",
     "applicationCategory": "EngineeringApplication",
-    "operatingSystem": "Linux, Windows",
+    "operatingSystem": "Linux",
     "softwareVersion": "0.2.1",
-    "description": "Aplicação de modelagem 3D, análise e dimensionamento de elementos estruturais com núcleo em Rust e interface Qt/QML.",
-    "url": "https://structlab.tail303388.ts.net/"
+    "author": {
+      "@type": "Person",
+      "name": "Marllon Rangel"
+    },
+    "description": "Programa de modelagem 3D por planos móveis, análise e dimensionamento estrutural com núcleo em Rust e interface em Qt 6 / QML.",
+    "url": "https://marllon-rangel.github.io/DETLABS/"
   }
   </script>
 </head>
@@ -43,8 +47,10 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="LABSDET Workbench — início">
-        <img src="assets/labsdet-wordmark.svg?v=20261125b" alt="LABSDET Workbench" width="720" height="220">
+      <a class="brand" href="index.html" aria-label="DETLABS — início">
+        <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
+        <span class="brand-ver">v0.2.1</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false">
@@ -55,8 +61,8 @@
       <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
         <a class="is-current" href="index.html" aria-current="page">Início</a>
         <a href="projeto.html">Projeto</a>
+        <a href="roadmap.html">Roadmap</a>
         <a href="sobre.html">Sobre</a>
-        <a class="nav-cta" href="download.html">Download</a>
       </nav>
     </div>
   </header>
@@ -64,159 +70,183 @@
   <main id="conteudo">
     <section class="intro">
       <div class="container">
-        <div class="intro-head">
-          <p class="eyebrow"><span class="dot"></span> v0.2.1 · projeto pessoal</p>
+        <div class="hero-split">
+          <div class="intro-head">
+            <p class="eyebrow"><span class="dot"></span> v0.2.1 · em desenvolvimento ativo</p>
 
-          <h1 class="hero-logo">
-            <img src="assets/labsdet-hero.svg?v=20261125i" alt="LABSDET Workbench" width="720" height="248">
-            <span class="sr-only">— modelagem, análise e dimensionamento estrutural</span>
-          </h1>
+            <div class="hero-brand-lockup">
+              <img class="hero-brand-cube" src="assets/logo.webp?v=20261229" alt="Logo DETLABS" width="92" height="92">
+              <div class="hero-brand-copy">
+                <h1 class="hero-brand-name">
+                  <span class="brand-det">DET</span><span class="brand-labs">LABS</span>
+                  <span class="sr-only"> — Análise e Dimensionamento Estrutural</span>
+                </h1>
+                <p class="dim-line-row" aria-hidden="true">
+                  <span class="dim-line"></span>
+                  <span>Análise &amp; Dimensionamento Estrutural</span>
+                </p>
+              </div>
+            </div>
 
-          <p class="lead">
-            O LABSDET Workbench reúne modelagem 3D, carregamento, análise e
-            dimensionamento estrutural em um só documento. O objetivo é cobrir
-            o caminho completo — da imposição das ações às verificações finais
-            — com as fórmulas isoladas da interface.
-          </p>
+            <p class="lead">
+              Modelagem espacial 3D por planos móveis e motores numéricos em
+              <strong>Rust</strong>, com interface nativa acelerada por hardware
+              em <strong>Qt 6 / QML</strong>. Toda a formulação matemática
+              permanece isolada da camada visual.
+            </p>
 
-          <div class="intro-actions">
-            <a class="btn btn-primary" href="#frentes">Ver as frentes</a>
-            <a class="btn btn-ghost" href="projeto.html">Sobre o projeto</a>
+            <div class="intro-actions">
+              <a class="btn btn-primary" href="roadmap.html">Ver roadmap (v0.1 → v1.0)</a>
+              <a class="btn btn-ghost" href="#estado-atual">Estado atual</a>
+            </div>
+
+            <ul class="hero-pills" aria-label="Tecnologias do projeto">
+              <li class="pill pill-blue">Rust · Motor de Cálculo</li>
+              <li class="pill">Qt 6 / QML · Interface</li>
+              <li class="pill pill-orange">cxx-qt · C / C++</li>
+              <li class="pill pill-green">Linux · v0.2.1</li>
+            </ul>
           </div>
 
-          <ul class="hero-badges" aria-label="Tecnologias e normas">
-            <li>Rust</li>
-            <li>Qt 6 / QML</li>
-            <li>NBR 6118</li>
-            <li>Linux</li>
-          </ul>
+          <figure class="hero-showcase">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <a class="window-frame" href="assets/screenshots/plano-yz.webp?v=20261229" data-lightbox aria-label="Ampliar captura do DETLABS com plano vertical YZ sobre pórtico 3D">
+              <img src="assets/screenshots/plano-yz.webp?v=20261229" alt="Viewport 3D do DETLABS exibindo um pórtico espacial de 12 nós, 13 barras e 6 apoios com a grade do plano vertical YZ ativa em -15,00 m" width="1920" height="1080">
+              <div class="window-caption">
+                <span>Plano vertical YZ (-15,00 m) ativo no viewport 3D</span>
+                <span>12 nós · 13 barras · 6 apoios</span>
+              </div>
+            </a>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section-lite" id="frentes">
+    <section class="section-lite section-border-top" id="estado-atual">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Duas frentes</p>
-          <h2>Análise e dimensionamento.</h2>
+          <p class="eyebrow">Estado atual &amp; direção</p>
+          <h2>Da geometria por planos ao cálculo matricial.</h2>
           <p class="section-sub">
-            São etapas diferentes, com ritmos diferentes. O dimensionamento já
-            calcula os primeiros casos; a análise da estrutura inteira é o
-            futuro do projeto.
+            A base de lançamento espacial 3D já está operante (<code>v0.1</code>).
+            O foco atual na <code>v0.2.1</code> combina o refino do fluxo de
+            modelagem com a construção do motor elástico linear de 1ª ordem em Rust.
           </p>
 
-          <div class="tabs" role="tablist" aria-label="Frentes do projeto">
-            <button class="tab is-active" type="button" role="tab" id="tab-analise" aria-controls="painel-analise" aria-selected="true">
-              Análise <span class="tab-tag is-future">futuro</span>
+          <div class="tabs" role="tablist" aria-label="Estágios do DETLABS">
+            <button class="tab is-active" type="button" role="tab" id="tab-v02" aria-controls="painel-v02" aria-selected="true">
+              Fluxo &amp; 1ª Ordem <span class="tab-tag is-wip">v0.2 atual</span>
             </button>
-            <button class="tab" type="button" role="tab" id="tab-dimensionamento" aria-controls="painel-dimensionamento" aria-selected="false" tabindex="-1">
-              Dimensionamento <span class="tab-tag is-wip">em desenvolvimento</span>
+            <button class="tab" type="button" role="tab" id="tab-v01" aria-controls="painel-v01" aria-selected="false" tabindex="-1">
+              Modelagem por Planos <span class="tab-tag is-done">v0.1 concluída</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-horizonte" aria-controls="painel-horizonte" aria-selected="false" tabindex="-1">
+              MEF 2D &amp; Dimensionamento <span class="tab-tag is-future">v0.3 – v1.0</span>
             </button>
           </div>
 
-          <div class="tab-panel" id="painel-analise" role="tabpanel" aria-labelledby="tab-analise" tabindex="0">
+          <!-- Painel 1: v0.2 Atual -->
+          <div class="tab-panel" id="painel-v02" role="tabpanel" aria-labelledby="tab-v02" tabindex="0">
             <div class="feature-grid">
               <div class="feature-copy">
-                <h3>A estrutura inteira, do carregamento à envoltória.</h3>
+                <h3>Duas frentes paralelas na versão 0.2.</h3>
                 <p>
-                  A modelagem 3D, os apoios e as cargas já estão na interface.
-                  O que falta é levar esses dados ao solver — e transformar o
-                  modelo em esforços.
+                  Enquanto a interface recebe refinamentos no lançamento de nós,
+                  barras e vínculos — eliminando casos-limite geométricos —, o
+                  núcleo em Rust estrutura a formulação matricial da rigidez para
+                  elementos de pórtico espacial 3D.
                 </p>
                 <p>
-                  O próximo marco é resolver a estrutura como um todo: reações,
-                  esforços, deformada, combinações de ações e envoltórias. É o
-                  caminho para sair do membro isolado e verificar cada seção no
-                  estado mais desfavorável.
+                  O inspetor lateral consolida parâmetros elásticos
+                  (<code>E</code>, <code>ν</code>), propriedades geométricas de
+                  seção (<code>b</code>, <code>h</code>, <code>A</code>,
+                  <code>Iy</code>, <code>Iz</code>, <code>J</code>) e restrições
+                  individuais de apoio para alimentar o pipeline linear de 1ª ordem.
                 </p>
                 <ul class="status-list">
-                  <li class="is-done">Modelagem, apoios e cargas já disponíveis</li>
-                  <li class="is-wip">Solver 3D no futuro</li>
-                  <li class="is-next">Combinações e envoltórias no horizonte</li>
+                  <li class="is-wip">Refino de seleção, interseções e inspetor de propriedades</li>
+                  <li class="is-wip">Matriz de rigidez espacial 3D e condições de contorno em Rust</li>
+                  <li class="is-next">Extração e plotagem de diagramas N, V, M e T na v0.3</li>
                 </ul>
               </div>
 
               <figure class="feature-shot">
-                <a href="assets/screenshots/analise.webp?v=20261125b" data-lightbox aria-label="Ampliar captura da modelagem 3D">
-                  <img src="assets/screenshots/analise.webp?v=20261125b" alt="Interface 3D do LABSDET Workbench com um pórtico de exemplo, apoios e cargas" width="1600" height="1000">
+                <a href="assets/screenshots/portico-3d.webp?v=20261229" data-lightbox aria-label="Ampliar captura do pórtico espacial 3D no DETLABS">
+                  <img src="assets/screenshots/portico-3d.webp?v=20261229" alt="Pórtico espacial 3D no DETLABS com numeração nodal, vetores de orientação das barras e apoios tridimensionais na base" width="1920" height="1080" loading="lazy">
                 </a>
-                <figcaption>Pórtico de exemplo — modelagem 3D com apoios e cargas.</figcaption>
+                <figcaption>Pórtico espacial 3D — orientação local das barras, numeração nodal e vínculos de apoio.</figcaption>
               </figure>
-            </div>
-
-            <div class="detail-grid is-single">
-              <article class="detail">
-                <img src="assets/diagramas/envoltoria.svg" alt="Diagrama de casos de carga e envoltória de esforços" width="360" height="200">
-                <div>
-                  <h4>Combinações e envoltórias</h4>
-                  <p>
-                    Casos de carga combinados e envoltórias de esforços, para
-                    dimensionar cada seção no estado mais desfavorável.
-                  </p>
-                  <span class="detail-tag">Em breve</span>
-                </div>
-              </article>
             </div>
           </div>
 
-          <div class="tab-panel" id="painel-dimensionamento" role="tabpanel" aria-labelledby="tab-dimensionamento" tabindex="0" hidden>
+          <!-- Painel 2: v0.1 Concluída -->
+          <div class="tab-panel" id="painel-v01" role="tabpanel" aria-labelledby="tab-v01" tabindex="0" hidden>
             <div class="feature-grid">
               <div class="feature-copy">
-                <h3>A seção que resiste ao esforço.</h3>
+                <h3>Coordenadas exatas no espaço 3D sem ambiguidade.</h3>
                 <p>
-                  O dimensionamento já calcula os primeiros casos: barras de
-                  aço sob esforço normal e seções de concreto sob flexão
-                  simples. Para o concreto, também verifica se a peça atende à
-                  solicitação.
+                  Lançar pontos livres em uma tela 2D gera incerteza de
+                  profundidade. Na <code>v0.1</code>, o DETLABS resolveu isso
+                  com <strong>planos de trabalho móveis</strong>: horizontal
+                  (<code>XY</code>) e verticais ortogonais (<code>XZ</code> e
+                  <code>YZ</code>), com alternância imediata por teclado.
                 </p>
                 <p>
-                  As fórmulas ficam no núcleo em Rust; a interface coleta os
-                  dados, converte unidades e apresenta os resultados.
+                  Com <em>Definir nó</em> (<code>Ctrl + Clique</code>), o plano
+                  ativo ancora diretamente em qualquer nó existente. Elementos
+                  inclinados ou fora do plano conectam nós já lançados, com
+                  suporte a divisão de barras, <code>Trim</code>, grade e snap.
                 </p>
+                <ul class="status-list">
+                  <li class="is-done">Planos móveis XY (H), XZ (V) e YZ (V) com cota ajustável</li>
+                  <li class="is-done">Ferramentas Nó, Barra, Trim, Apoio e Apagar com atalhos diretos</li>
+                  <li class="is-done">Presets de apoio (Fixo, Articulado, Móvel) e graus de liberdade</li>
+                </ul>
               </div>
 
               <figure class="feature-shot">
-                <a href="assets/screenshots/dimensionamento.webp?v=20261125b" data-lightbox aria-label="Ampliar captura da aba de cálculo">
-                  <img src="assets/screenshots/dimensionamento.webp?v=20261125b" alt="Aba de cálculo do LABSDET Workbench com uma viga de concreto de armadura dupla e seus resultados" width="1600" height="1000">
+                <a href="assets/screenshots/plano-xy.webp?v=20261229" data-lightbox aria-label="Ampliar captura do ambiente de modelagem com plano XY e atalhos rápidos">
+                  <img src="assets/screenshots/plano-xy.webp?v=20261229" alt="Tela inicial de modelagem do DETLABS com grade do plano horizontal XY ativa, barra de ferramentas superior e painel de atalhos rápidos" width="1920" height="1080" loading="lazy">
                 </a>
-                <figcaption>Viga de concreto com armadura dupla — exemplo de dimensionamento.</figcaption>
+                <figcaption>Plano horizontal XY ativo, ferramentas de lançamento, vistas ortogonais e atalhos rápidos.</figcaption>
               </figure>
             </div>
+          </div>
 
-            <div class="detail-grid">
-              <article class="detail">
-                <img src="assets/diagramas/aco.svg" alt="Perfis U laminado e soldado: propriedades tabeladas e medidas livres" width="360" height="210">
-                <h4>Aço — carga resistente</h4>
-                <p>
-                  Barras sujeitas a esforço normal, hoje; em breve, aos demais
-                  esforços. Perfis laminados usam propriedades tabeladas;
-                  soldados, geometria fixa com medidas livres.
-                </p>
-              </article>
-
-              <article class="detail">
-                <img src="assets/diagramas/concreto.svg" alt="Seção retangular de concreto com armadura dupla e cotas" width="360" height="200">
-                <h4>Concreto — dimensionamento e verificação</h4>
-                <p>
-                  Define a seção transversal para o esforço solicitante e
-                  verifica se a peça atende. Em breve, flexão composta,
-                  oblíqua e demais esforços.
-                </p>
-              </article>
+          <!-- Painel 3: Horizonte v0.3 a v1.0 -->
+          <div class="tab-panel" id="painel-horizonte" role="tabpanel" aria-labelledby="tab-horizonte" tabindex="0" hidden>
+            <div class="feature-copy feature-copy-wide">
+              <h3>Primeiro esforços confiáveis; depois a tríade de dimensionamento.</h3>
+              <p>
+                Após consolidar o formato de arquivo e os diagramas de esforços
+                (<code>v0.3</code>), o cronograma prevê ciclos formais de testes
+                com soluções clássicas (<code>v0.4</code>), efeitos térmicos
+                (<code>v0.5</code>) e análise bidimensional por Elementos
+                Finitos (<code>v0.6</code>). Sobre essa base validada entram os
+                três módulos de auxílio ao dimensionamento:
+              </p>
             </div>
 
-            <div class="detail-grid is-single">
+            <div class="triad-grid">
               <article class="detail">
-                <img src="assets/diagramas/lajes.svg" alt="Seções de laje maciça, nervurada e mista" width="360" height="150">
-                <div>
-                  <h4>Demais elementos</h4>
-                  <p>
-                    Lajes maciças, nervuradas e mistas, barras de madeira e
-                    perfis W, I, L e 2L já podem ser criados, nomeados e
-                    salvos. O cálculo entra em desenvolvimento.
-                  </p>
-                  <span class="detail-tag">Em desenvolvimento</span>
-                </div>
+                <img src="assets/diagramas/concreto.svg?v=20261229" alt="Seção transversal de concreto armado" width="360" height="210" loading="lazy">
+                <span class="detail-tag is-blue">v0.7 · Módulo 1</span>
+                <h4>Concreto Armado</h4>
+                <p>Auxílio acadêmico e prático ao dimensionamento integrado aos esforços do solver em Rust.</p>
+              </article>
+
+              <article class="detail">
+                <img src="assets/diagramas/aco.svg?v=20261229" alt="Perfil metálico I" width="360" height="210" loading="lazy">
+                <span class="detail-tag is-orange">v0.8 · Módulo 2</span>
+                <h4>Estruturas Metálicas</h4>
+                <p>Biblioteca de perfis e verificação sob tração, compressão, flexão e esforços combinados.</p>
+              </article>
+
+              <article class="detail">
+                <img src="assets/diagramas/madeira.svg?v=20261229" alt="Seção transversal de madeira" width="360" height="210" loading="lazy">
+                <span class="detail-tag is-green">v0.9 · Módulo 3</span>
+                <h4>Estruturas de Madeira</h4>
+                <p>Propriedades ortotrópicas e classes de resistência no mesmo ambiente unificado 3D.</p>
               </article>
             </div>
           </div>
@@ -224,43 +254,93 @@
       </div>
     </section>
 
-    <section class="section-lite" id="futuro">
+    <section class="section-lite section-border-top" aria-labelledby="stack-engenharia">
       <div class="container">
         <div class="flow">
-          <p class="eyebrow">Onde pode chegar</p>
-          <h2>Do carregamento à verificação final.</h2>
+          <p class="eyebrow">Arquitetura &amp; stack</p>
+          <h2 id="stack-engenharia">Desempenho nativo, cálculo isolado.</h2>
           <p class="section-sub">
-            O projeto maduro cobre o caminho completo: impor as ações, analisar
-            a estrutura, combinar os casos, dimensionar e verificar. O escopo
-            cresce em etapas.
+            Três tecnologias complementares mantêm os algoritmos numéricos
+            testáveis em separado e a interface 3D responsiva.
           </p>
+        </div>
 
-          <div class="roadmap">
-            <div>
-              <h3>Próximo</h3>
-              <ul>
-                <li>Solver 3D com os apoios e as cargas do modelo</li>
-                <li>Reações, esforços e deformada</li>
-                <li>Combinações de ações e envoltórias</li>
-              </ul>
+        <div class="grid-3 stack-cards">
+          <article class="card">
+            <div class="card-icon card-icon-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="4"/></svg>
             </div>
-            <div>
-              <h3>Depois</h3>
-              <ul>
-                <li>Lajes e barras de madeira</li>
-                <li>Perfis W, I, L e 2L</li>
-                <li>Importação de documentos antigos</li>
-              </ul>
+            <h3>Rust no núcleo numérico</h3>
+            <p>
+              Tipagem forte, segurança de memória garantida em compilação (sem
+              <em>garbage collector</em>) e desempenho equivalente a C/C++ para
+              matrizes de rigidez e elementos finitos.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="4,6 18,6 20,8 20,18 6,18 4,16"/></svg>
             </div>
-            <div>
-              <h3>Mais adiante</h3>
-              <ul>
-                <li>Verificações normativas completas</li>
-                <li>Relatórios de cálculo</li>
-                <li>Binários para Linux e Windows</li>
-              </ul>
+            <h3>Qt 6 / QML na interface</h3>
+            <p>
+              Renderização acelerada por hardware combinada à linguagem
+              declarativa QML para viewport 3D fluido, planos de trabalho e
+              inspetores reativos.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>
             </div>
+            <h3>Pontes C / C++ (<code>cxx-qt</code>)</h3>
+            <p>
+              Interoperabilidade com ABI estável entre Rust e Qt/QML sem expor
+              equações na interface — preparando futura migração para
+              <em>Qt for Rust</em>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lite section-border-top" aria-labelledby="resumo-roadmap">
+      <div class="container">
+        <div class="section-head-inline">
+          <div>
+            <p class="eyebrow">Linha de evolução</p>
+            <h2 id="resumo-roadmap">Dez marcos até a v1.0.</h2>
           </div>
+          <a class="btn btn-ghost" href="roadmap.html">Abrir roadmap detalhado →</a>
+        </div>
+
+        <div class="rm-strip">
+          <a class="rm-strip-item is-done" href="roadmap.html#v0-1">
+            <span class="rm-strip-ver">v0.1 · Concluída</span>
+            <strong>Planos Móveis 3D</strong>
+            <span>Base Rust + Qt/QML e wireframe espacial.</span>
+          </a>
+          <a class="rm-strip-item is-current" href="roadmap.html#v0-2">
+            <span class="rm-strip-ver">v0.2 · Atual</span>
+            <strong>Fluxo &amp; 1ª Ordem</strong>
+            <span>Inspetor geométrico e rigidez matricial 3D.</span>
+          </a>
+          <a class="rm-strip-item" href="roadmap.html#v0-3">
+            <span class="rm-strip-ver">v0.3 – v0.5</span>
+            <strong>Diagramas &amp; Térmico</strong>
+            <span>Arquivo próprio, N/V/M/T, testes e ações ΔT.</span>
+          </a>
+          <a class="rm-strip-item" href="roadmap.html#v0-6">
+            <span class="rm-strip-ver">v0.6</span>
+            <strong>Elementos Finitos 2D</strong>
+            <span>Placas, lajes e chapas discretizadas em malha.</span>
+          </a>
+          <a class="rm-strip-item" href="roadmap.html#v0-7">
+            <span class="rm-strip-ver">v0.7 – v1.0</span>
+            <strong>Concreto, Aço, Madeira</strong>
+            <span>Auxílio ao dimensionamento e validação geral.</span>
+          </a>
         </div>
       </div>
     </section>
@@ -269,10 +349,13 @@
       <div class="container">
         <div class="closing-inner">
           <div>
-            <h2>Quer entender como o projeto é organizado?</h2>
-            <p>Arquitetura, evolução e acesso ao repositório privado.</p>
+            <h2>Quer conhecer a arquitetura e acompanhar o desenvolvimento?</h2>
+            <p>Veja as decisões técnicas do projeto, o canal de vídeos e como solicitar acesso ao repositório privado.</p>
           </div>
-          <a class="btn btn-ghost" href="projeto.html">Sobre o projeto</a>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="projeto.html">Sobre o projeto</a>
+            <a class="btn btn-ghost" href="sobre.html">Autor &amp; contato</a>
+          </div>
         </div>
       </div>
     </section>
@@ -280,10 +363,21 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="footer-brand" href="index.html" aria-label="LABSDET Workbench">
-        <img src="assets/labsdet-wordmark.svg?v=20261125b" alt="LABSDET Workbench" width="720" height="220">
-      </a>
-      <p>LABSDET Workbench · 2026 · Projeto pessoal · Feito com Rust e Qt/QML.</p>
+      <div class="footer-brand-col">
+        <a class="brand brand-sm" href="index.html" aria-label="DETLABS — início">
+          <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="28" height="28">
+          <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
+        </a>
+        <p class="footer-copy">DETLABS · 2026 · Análise &amp; Dimensionamento Estrutural · Rust + Qt 6 / QML.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="projeto.html">Projeto</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="https://www.youtube.com/channel/UCfjcf1raQqIsraXcqBCpY7g" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:marllonrangel@academico.ufs.br">Contato</a>
+      </nav>
     </div>
   </footer>
 
@@ -292,6 +386,6 @@
     <img src="" alt="">
   </div>
 
-  <script src="js/main.js?v=20261122"></script>
+  <script src="js/main.js?v=20261229"></script>
 </body>
 </html>
