@@ -7,9 +7,9 @@
   <meta name="description" content="Arquitetura e decisões de engenharia do DETLABS: motores numéricos em Rust puro, interface Qt 6 / QML, pontes C/C++ com cxx-qt e acesso ao repositório privado.">
   <meta name="theme-color" content="#070a0e">
   <link rel="canonical" href="https://marllon-rangel.github.io/DETLABS/projeto.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229">
-  <link rel="stylesheet" href="css/style.css?v=20261229">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229b">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229b">
+  <link rel="stylesheet" href="css/style.css?v=20261229b">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -17,13 +17,13 @@
   <meta property="og:title" content="Arquitetura &amp; Projeto — DETLABS">
   <meta property="og:description" content="Decisões de engenharia em Rust, Qt 6 / QML e C/C++ (cxx-qt), separação de camadas e acesso ao repositório privado.">
   <meta property="og:url" content="https://marllon-rangel.github.io/DETLABS/projeto.html">
-  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
+  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Arquitetura &amp; Projeto — DETLABS">
   <meta name="twitter:description" content="Decisões de engenharia em Rust, Qt 6 / QML e C/C++ (cxx-qt), separação de camadas e acesso ao repositório privado.">
-  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
+  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229b">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="DETLABS — início">
-        <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="38" height="38">
+        <img class="brand-logo" src="assets/logo.webp?v=20261229b" alt="" width="38" height="38">
         <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
         <span class="brand-ver">v0.2.1</span>
       </a>
@@ -107,7 +107,7 @@
 
           <aside class="arch-tech-panel" aria-label="Resumo visual das tecnologias">
             <div class="arch-tech-brand">
-              <img src="assets/logo.webp?v=20261229" alt="Logo DETLABS" width="68" height="68">
+              <img src="assets/logo.webp?v=20261229b" alt="Logo DETLABS" width="68" height="68">
               <div>
                 <div class="arch-tech-name"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></div>
                 <div class="arch-tech-sub">Análise &amp; Dimensionamento Estrutural</div>
@@ -119,32 +119,19 @@
             <p class="arch-tech-label">Tecnologias &amp; Linguagens</p>
             <div class="tech-badges-grid">
               <div class="tech-tile">
-                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
-                  <circle cx="32" cy="32" r="24" stroke="#ff6b00" stroke-width="3.2" stroke-dasharray="6 3"/>
-                  <circle cx="32" cy="32" r="16" stroke="#ff6b00" stroke-width="2.2"/>
-                  <text x="32" y="38" fill="#e8eef5" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle">R</text>
-                </svg>
+                <img src="assets/logos/rust.svg?v=20261229b" alt="Logo Rust" width="44" height="44">
                 <span>Rust</span>
               </div>
               <div class="tech-tile">
-                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
-                  <polygon points="10,16 50,16 56,22 56,48 16,48 10,42" fill="rgba(61,220,151,0.14)" stroke="#3ddc97" stroke-width="2.4" stroke-linejoin="round"/>
-                  <text x="33" y="38" fill="#3ddc97" font-family="sans-serif" font-size="17" font-weight="800" text-anchor="middle">Qt</text>
-                </svg>
+                <img src="assets/logos/qt.svg?v=20261229b" alt="Logo Qt" width="44" height="44">
                 <span>Qt 6 / QML</span>
               </div>
               <div class="tech-tile">
-                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
-                  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" fill="rgba(90,169,255,0.14)" stroke="#5aa9ff" stroke-width="2.4"/>
-                  <text x="32" y="38" fill="#e8eef5" font-family="sans-serif" font-size="20" font-weight="800" text-anchor="middle">C</text>
-                </svg>
+                <img src="assets/logos/c.svg?v=20261229b" alt="Logo C" width="44" height="44">
                 <span>C</span>
               </div>
               <div class="tech-tile">
-                <svg viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
-                  <polygon points="32,8 54,20 54,44 32,56 10,44 10,20" fill="rgba(76,141,255,0.18)" stroke="#4c8dff" stroke-width="2.4"/>
-                  <text x="32" y="37" fill="#e8eef5" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="middle">C++</text>
-                </svg>
+                <img src="assets/logos/cpp.svg?v=20261229b" alt="Logo C++" width="44" height="44">
                 <span>C++</span>
               </div>
             </div>
@@ -196,45 +183,6 @@
       </div>
     </section>
 
-    <section class="section-lite section-border-top" aria-labelledby="galeria-interface">
-      <div class="container">
-        <div class="flow">
-          <p class="eyebrow">Interface v0.2.1</p>
-          <h2 id="galeria-interface">O ambiente atual em detalhe.</h2>
-          <p class="section-sub">
-            Capturas reais da versão de desenvolvimento em Linux. Clique em
-            qualquer imagem para inspecionar em tamanho original.
-          </p>
-        </div>
-
-        <div class="shots-grid" style="margin-top:36px;">
-          <a class="shot-card" href="assets/screenshots/plano-xy.webp?v=20261229" data-lightbox aria-label="Ampliar captura do plano horizontal XY e atalhos rápidos">
-            <img src="assets/screenshots/plano-xy.webp?v=20261229" alt="Ambiente DETLABS com plano horizontal XY ativo, ferramentas de modelagem e lista de atalhos rápidos" width="1920" height="1080" loading="lazy">
-            <div class="shot-caption">
-              <span>Plano XY &amp; ferramentas</span>
-              <span>Grade + Snap</span>
-            </div>
-          </a>
-
-          <a class="shot-card" href="assets/screenshots/plano-yz.webp?v=20261229" data-lightbox aria-label="Ampliar captura do plano vertical YZ sobre pórtico espacial">
-            <img src="assets/screenshots/plano-yz.webp?v=20261229" alt="Plano vertical YZ posicionado em -15,00 m sobre pórtico espacial 3D no DETLABS" width="1920" height="1080" loading="lazy">
-            <div class="shot-caption">
-              <span>Plano vertical YZ (-15,00 m)</span>
-              <span>Planos móveis</span>
-            </div>
-          </a>
-
-          <a class="shot-card" href="assets/screenshots/sobre-app.webp?v=20261229" data-lightbox aria-label="Ampliar captura da janela Sobre do DETLABS v0.2.1">
-            <img src="assets/screenshots/sobre-app.webp?v=20261229" alt="Diálogo Sobre do aplicativo DETLABS versão 0.2.1 exibindo logo oficial e stack Rust, Qt 6, QML e cxx-qt" width="1918" height="1080" loading="lazy">
-            <div class="shot-caption">
-              <span>DETLABS v0.2.1</span>
-              <span>Rust · Qt 6 · cxx-qt</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="section-lite section-border-top" aria-labelledby="acesso-repo">
       <div class="container">
         <div class="flow">
@@ -245,9 +193,8 @@
             <h3>Código, testes e histórico técnico</h3>
             <p>
               O código-fonte do aplicativo DETLABS é mantido em repositório
-              privado com histórico completo de commits, suíte de testes e
-              documentação interna. Este site documenta a arquitetura e o
-              progresso público; não distribui o código nem binários nesta fase.
+              privado. Este site documenta a arquitetura e o progresso público;
+              não distribui o código nem binários.
             </p>
             <p>
               Professores, pesquisadores ou colegas que desejem acompanhar ou
@@ -260,16 +207,7 @@
               <a class="btn btn-primary" href="mailto:marllonrangel@academico.ufs.br?subject=Pedido%20de%20acesso%20ao%20DETLABS&body=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20acesso%20ao%20reposit%C3%B3rio%20do%20DETLABS.">
                 Solicitar acesso por e-mail
               </a>
-              <a class="btn btn-ghost" href="https://server.tail303388.ts.net/Marllon_Rangel/StructLab" target="_blank" rel="noopener">
-                Abrir servidor Gitea
-              </a>
             </div>
-
-            <p class="fine">
-              O servidor Gitea opera em rede privada e exige autenticação. Sem
-              login ativo, projetos privados respondem como “não encontrado”.
-              <a href="https://server.tail303388.ts.net/user/login" target="_blank" rel="noopener">Já tenho acesso — entrar no Gitea</a>.
-            </p>
           </div>
         </div>
       </div>
@@ -280,7 +218,7 @@
     <div class="container footer-inner">
       <div class="footer-brand-col">
         <a class="brand brand-sm" href="index.html" aria-label="DETLABS — início">
-          <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="28" height="28">
+          <img class="brand-logo" src="assets/logo.webp?v=20261229b" alt="" width="28" height="28">
           <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
         </a>
         <p class="footer-copy">DETLABS · 2026 · Análise &amp; Dimensionamento Estrutural · Rust + Qt 6 / QML.</p>
@@ -296,11 +234,6 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
-    <img src="" alt="">
-  </div>
-
-  <script src="js/main.js?v=20261229"></script>
+  <script src="js/main.js?v=20261229b"></script>
 </body>
 </html>

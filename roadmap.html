@@ -7,9 +7,9 @@
   <meta name="description" content="Planejamento completo do DETLABS da v0.1 à v1.0: modelagem 3D por planos móveis, análise de 1ª ordem, diagramas, efeitos térmicos, MEF 2D e dimensionamento em concreto, aço e madeira.">
   <meta name="theme-color" content="#070a0e">
   <link rel="canonical" href="https://marllon-rangel.github.io/DETLABS/roadmap.html">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229">
-  <link rel="stylesheet" href="css/style.css?v=20261229">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=20261229b">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261229b">
+  <link rel="stylesheet" href="css/style.css?v=20261229b">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -17,13 +17,13 @@
   <meta property="og:title" content="Roadmap (v0.1 a v1.0) — DETLABS">
   <meta property="og:description" content="Evolução planejada do DETLABS: da modelagem espacial por planos móveis e análise matricial em Rust até elementos finitos 2D e dimensionamento.">
   <meta property="og:url" content="https://marllon-rangel.github.io/DETLABS/roadmap.html">
-  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
+  <meta property="og:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229b">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Roadmap (v0.1 a v1.0) — DETLABS">
   <meta name="twitter:description" content="Evolução planejada do DETLABS: da modelagem espacial por planos móveis e análise matricial em Rust até elementos finitos 2D e dimensionamento.">
-  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229">
+  <meta name="twitter:image" content="https://marllon-rangel.github.io/DETLABS/assets/og-image.png?v=20261229b">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="DETLABS — início">
-        <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="38" height="38">
+        <img class="brand-logo" src="assets/logo.webp?v=20261229b" alt="" width="38" height="38">
         <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
         <span class="brand-ver">v0.2.1</span>
       </a>
@@ -200,24 +200,12 @@
               <span class="rm-ver-pill is-done">v0.1 · Concluída</span>
             </div>
 
-            <div class="rm-stage-grid">
-              <ul class="clean-list is-green">
-                <li><strong>Toolkit definido:</strong> algoritmos e motores de cálculo em <strong>Rust</strong>; interface nativa em <strong>Qt 6 / QML</strong> integrada via pontes em C/C++ (<code>cxx-qt</code>).</li>
-                <li><strong>Modelagem por planos móveis:</strong> planos horizontais (<code>XY</code>) e verticais (<code>XZ</code>, <code>YZ</code>) restringem o espaço livre para capturar coordenadas exatas em 3D.</li>
-                <li><strong>Ancoragem espacial e agrupamento:</strong> recurso <em>Definir nó</em> (<code>Ctrl + Clique</code>) posiciona o plano de referência sobre qualquer nó existente, agilizando pórticos espaciais.</li>
-                <li><strong>Barras fora do plano e vínculos:</strong> lançamento de elementos inclinados entre nós existentes, divisão automática de barras, <code>Trim</code> e apoios com presets (Fixo, Articulado, Móvel).</li>
-              </ul>
-
-              <figure class="rm-stage-media">
-                <a href="assets/screenshots/plano-yz.webp?v=20261229" data-lightbox aria-label="Ampliar captura do plano vertical YZ ativo no DETLABS">
-                  <img src="assets/screenshots/plano-yz.webp?v=20261229" alt="DETLABS com plano de trabalho vertical YZ ativo em -15,00 m sobre pórtico espacial 3D com 12 nós, 13 barras e 6 apoios" width="1920" height="1080" loading="lazy">
-                </a>
-                <figcaption>
-                  <span>Plano vertical YZ (-15,00 m) ativo sobre pórtico 3D</span>
-                  <span>Clique para ampliar</span>
-                </figcaption>
-              </figure>
-            </div>
+            <ul class="clean-list is-green cols-2-list">
+              <li><strong>Toolkit definido:</strong> algoritmos e motores de cálculo em <strong>Rust</strong>; interface nativa em <strong>Qt 6 / QML</strong> integrada via pontes em C/C++ (<code>cxx-qt</code>).</li>
+              <li><strong>Modelagem por planos móveis:</strong> planos horizontais (<code>XY</code>) e verticais (<code>XZ</code>, <code>YZ</code>) restringem o espaço livre para capturar coordenadas exatas em 3D.</li>
+              <li><strong>Ancoragem espacial e agrupamento:</strong> recurso <em>Definir nó</em> (<code>Ctrl + Clique</code>) posiciona o plano de referência sobre qualquer nó existente, agilizando pórticos espaciais.</li>
+              <li><strong>Barras fora do plano e vínculos:</strong> lançamento de elementos inclinados entre nós existentes, divisão automática de barras, <code>Trim</code> e apoios com presets (Fixo, Articulado, Móvel).</li>
+            </ul>
           </article>
 
           <!-- v0.2 -->
@@ -269,8 +257,8 @@
               </ul>
 
               <figure class="rm-diagram-box">
-                <img src="assets/diagramas/esforcos.svg?v=20261229" alt="Esquema conceitual de diagrama de momento fletor positivo e negativo em pórtico" width="360" height="210" loading="lazy">
-                <figcaption>Esquema conceitual · Plotagem de Momento Fletor</figcaption>
+                <img src="assets/diagramas/esforcos.svg?v=20261229c" alt="Esquema conceitual de diagrama de momento fletor em barra biapoiada isolada sob carga distribuída" width="360" height="210" loading="lazy">
+                <figcaption>Barra isolada · Diagrama de Momento Fletor</figcaption>
               </figure>
             </div>
           </article>
@@ -328,7 +316,7 @@
               </ul>
 
               <figure class="rm-diagram-box">
-                <img src="assets/diagramas/mef-2d.svg?v=20261229" alt="Discretização de malha bidimensional pelo Método dos Elementos Finitos" width="360" height="210" loading="lazy">
+                <img src="assets/diagramas/mef-2d.svg?v=20261229b" alt="Discretização de malha bidimensional pelo Método dos Elementos Finitos" width="360" height="210" loading="lazy">
                 <figcaption>Discretização de malha bidimensional · v0.6</figcaption>
               </figure>
             </div>
@@ -352,7 +340,7 @@
               </ul>
 
               <figure class="rm-diagram-box">
-                <img src="assets/diagramas/concreto.svg?v=20261229" alt="Seção transversal de concreto armado com estribo e barras longitudinais" width="360" height="210" loading="lazy">
+                <img src="assets/diagramas/concreto.svg?v=20261229b" alt="Seção transversal de concreto armado com estribo e barras longitudinais" width="360" height="210" loading="lazy">
                 <figcaption>Seção de Concreto Armado · Auxílio ao dimensionamento</figcaption>
               </figure>
             </div>
@@ -376,7 +364,7 @@
               </ul>
 
               <figure class="rm-diagram-box">
-                <img src="assets/diagramas/aco.svg?v=20261229" alt="Seção transversal de perfil metálico I com eixos principais" width="360" height="210" loading="lazy">
+                <img src="assets/diagramas/aco.svg?v=20261229b" alt="Seção transversal de perfil metálico I com eixos principais" width="360" height="210" loading="lazy">
                 <figcaption>Perfil Metálico · Auxílio ao dimensionamento</figcaption>
               </figure>
             </div>
@@ -400,7 +388,7 @@
               </ul>
 
               <figure class="rm-diagram-box">
-                <img src="assets/diagramas/madeira.svg?v=20261229" alt="Seção transversal de elemento de madeira com fibras longitudinais" width="360" height="210" loading="lazy">
+                <img src="assets/diagramas/madeira.svg?v=20261229b" alt="Seção transversal de elemento de madeira com fibras longitudinais" width="360" height="210" loading="lazy">
                 <figcaption>Tríade de materiais estruturais (v0.7 · v0.8 · v0.9)</figcaption>
               </figure>
             </div>
@@ -447,7 +435,7 @@
     <div class="container footer-inner">
       <div class="footer-brand-col">
         <a class="brand brand-sm" href="index.html" aria-label="DETLABS — início">
-          <img class="brand-logo" src="assets/logo.webp?v=20261229" alt="" width="28" height="28">
+          <img class="brand-logo" src="assets/logo.webp?v=20261229b" alt="" width="28" height="28">
           <span class="brand-text"><span class="brand-det">DET</span><span class="brand-labs">LABS</span></span>
         </a>
         <p class="footer-copy">DETLABS · 2026 · Análise &amp; Dimensionamento Estrutural · Rust + Qt 6 / QML.</p>
@@ -463,11 +451,6 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
-    <img src="" alt="">
-  </div>
-
-  <script src="js/main.js?v=20261229"></script>
+  <script src="js/main.js?v=20261229b"></script>
 </body>
 </html>

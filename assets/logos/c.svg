@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Linguagem C">
+  <!-- Top-left light blue facet -->
+  <polygon points="50,6 12,28 12,72 50,50 88,28" fill="#659AD2"/>
+  <!-- Right dark blue facet -->
+  <polygon points="88,28 50,50 88,72" fill="#00599C"/>
+  <!-- Bottom darkest blue facet -->
+  <polygon points="50,50 12,72 50,94 88,72" fill="#004482"/>
+  <!-- Bold white C -->
+  <path fill="#ffffff" d="
+    M 50,25 C 60.2,25 68.8,30.6 72.6,39.2 L 60.8,46.0 C 58.8,41.2 54.8,38.2 50,38.2
+    C 43.0,38.2 37.8,43.4 37.8,50 C 37.8,56.6 43.0,61.8 50,61.8 C 54.8,61.8 58.8,58.8 60.8,54.0
+    L 72.6,60.8 C 68.8,69.4 60.2,75 50,75 C 35.8,75 24.6,64.0 24.6,50 C 24.6,36.0 35.8,25 50,25 Z"/>
+</svg>

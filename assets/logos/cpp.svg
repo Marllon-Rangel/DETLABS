@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Linguagem C++">
+  <polygon points="50,6 12,28 12,72 50,50 88,28" fill="#659AD2"/>
+  <polygon points="88,28 50,50 88,72" fill="#00599C"/>
+  <polygon points="50,50 12,72 50,94 88,72" fill="#004482"/>
+  <!-- Bold white C shifted slightly left to fit ++ -->
+  <path fill="#ffffff" d="
+    M 45.5,26 C 54.8,26 62.6,31.0 66.2,38.8 L 55.4,45.0 C 53.6,40.8 50.0,38.2 45.5,38.2
+    C 39.0,38.2 34.2,43.2 34.2,50 C 34.2,56.8 39.0,61.8 45.5,61.8 C 50.0,61.8 53.6,59.2 55.4,55.0
+    L 66.2,61.2 C 62.6,69.0 54.8,74 45.5,74 C 32.0,74 21.6,63.5 21.6,50 C 21.6,36.5 32.0,26 45.5,26 Z"/>
+  <!-- First + -->
+  <path fill="#ffffff" d="M 65.5,45.2 H 69.5 V 48.2 H 72.5 V 51.8 H 69.5 V 54.8 H 65.5 V 51.8 H 62.5 V 48.2 H 65.5 Z"/>
+  <!-- Second + -->
+  <path fill="#ffffff" d="M 77.5,45.2 H 81.5 V 48.2 H 84.5 V 51.8 H 81.5 V 54.8 H 77.5 V 51.8 H 74.5 V 48.2 H 77.5 Z"/>
+</svg>
